@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="انتخاب مدل GGUF و تنظیمات LM Studio بر اساس RAM، VRAM و سخت‌افزار شما">
   <title>انتخاب مدل محلی | CYNET-UNCAGED</title>
   <style>/* STYLES */</style>
@@ -12,83 +12,120 @@
   <header class="topbar">
     <div class="shell bar-content">
       <a href="https://github.com/Cynetx/CYNET-UNCAGED" class="brand" dir="ltr" lang="en"><i aria-hidden="true"></i> CYNET-UNCAGED</a>
-      <nav aria-label="راهنما"><a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/run.md#lm-studio">راهنمای اجرا <span aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="راهنما">
+        <a href="https://github.com/Cynetx/CYNET-UNCAGED#انتخاب-سریع">کاتالوگ مدل‌ها</a>
+        <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/run.md#lm-studio">راهنمای اجرا <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
   </header>
 
   <main class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">مدل محلی،<br><span>مناسب سیستم تو</span></h1>
-        <p>مشخصات دستگاهت را وارد کن و مدل مناسب، فایل <bdi dir="ltr" lang="en">GGUF</bdi> و تنظیمات آمادهٔ <bdi dir="ltr" lang="en">LM Studio</bdi> را یک‌جا ببین.</p>
+        <h1 id="hero-title">مدل مناسب،<br><span>برای سیستم تو</span></h1>
+        <p>سخت‌افزارت را وارد کن. مدل سازگار، لینک دانلود و تنظیمات <bdi dir="ltr" lang="en">LM Studio</bdi> را یک‌جا بگیر.</p>
       </div>
-      <div class="hero-art"><img src="/* COVER */" alt="" width="1280" height="550" fetchpriority="high"></div>
+      <section class="memory-panel" aria-labelledby="memory-title">
+        <div class="memory-header">
+          <h2 id="memory-title">ظرفیت حافظه</h2>
+          <span id="catalog-count" class="count"></span>
+        </div>
+        <div class="memory-stat">
+          <span id="live-ram-label">حافظهٔ سیستم</span>
+          <strong id="live-ram" dir="ltr"></strong>
+          <span class="bar bar-ram" aria-hidden="true"><i id="ram-bar"></i></span>
+        </div>
+        <div class="memory-stat">
+          <span>حافظهٔ گرافیکی اختصاصی</span>
+          <strong id="live-vram"></strong>
+          <span class="bar bar-vram" aria-hidden="true"><i id="vram-bar"></i></span>
+        </div>
+      </section>
     </section>
 
-    <form id="hardware" class="panel" novalidate>
-      <div class="panel-heading">
-        <h2>مشخصات سیستم</h2>
-        <span id="catalog-count" class="count"></span>
-      </div>
-      <div class="fields">
-        <label>سیستم‌عامل
-          <select name="os" lang="en">
-            <option value="windows">Windows</option>
-            <option value="linux">Linux</option>
-            <option value="mac">&#x2066;macOS · Apple Silicon&#x2069;</option>
-          </select>
-        </label>
-        <label>نوع پردازش
-          <select name="accelerator">
-            <option value="cpu">فقط پردازنده</option>
-            <option value="nvidia">کارت مجزا — &#x2066;NVIDIA&#x2069;</option>
-            <option value="amd">کارت مجزا — &#x2066;AMD&#x2069;</option>
-            <option value="intel">کارت مجزا — &#x2066;Intel Arc&#x2069;</option>
-            <option value="shared">گرافیک مجتمع · حافظهٔ اشتراکی</option>
-            <option value="apple" hidden>حافظهٔ یکپارچه — &#x2066;Apple Silicon&#x2069;</option>
-          </select>
-        </label>
-        <label><span id="ram-label">حافظهٔ سیستم</span> <bdi id="ram-abbr" class="label-term" dir="ltr" lang="en">RAM</bdi>
-          <span class="unit-field" dir="ltr"><input name="ram" inputmode="decimal" value="۱۶" required dir="ltr" aria-labelledby="ram-label ram-abbr" aria-describedby="memory-note"><span lang="en">GiB</span></span>
-        </label>
-        <label id="vram-field" hidden>حافظهٔ گرافیکی <bdi class="label-term" dir="ltr" lang="en">VRAM</bdi>
-          <span class="unit-field" dir="ltr"><input name="vram" inputmode="decimal" placeholder="۸" dir="ltr"><span lang="en">GiB</span></span>
-        </label>
-        <label>طول زمینه <bdi class="label-term" dir="ltr" lang="en">Context</bdi>
-          <select name="context">
-            <option value="2048">۲٬۰۴۸ توکن</option>
-            <option value="4096" selected>۴٬۰۹۶ توکن</option>
-            <option value="8192">۸٬۱۹۲ توکن</option>
-            <option value="16384">۱۶٬۳۸۴ توکن</option>
-            <option value="32768">۳۲٬۷۶۸ توکن</option>
-          </select>
-        </label>
-        <label>اولویت
-          <select name="priority">
-            <option value="balanced">تعادل حافظه و اندازهٔ مدل</option>
-            <option value="speed">مدل سبک‌تر در هر حالت اجرا</option>
-            <option value="capacity">مدل بزرگ‌تر بر اساس حجم فایل</option>
-          </select>
-        </label>
-      </div>
-      <p id="memory-note" class="hint">اعداد حافظه را از مشخصات دستگاه وارد کنید. ارقام فارسی و انگلیسی پذیرفته می‌شوند.</p>
-      <details class="advanced">
-        <summary>فضای دیسک و هسته‌های پردازنده</summary>
+    <div class="workspace">
+      <form id="hardware" class="panel" novalidate>
+        <div class="panel-heading">
+          <h2>مشخصات سیستم</h2>
+        </div>
         <div class="fields">
-          <label>فضای آزاد دیسک <small>اختیاری</small>
-            <span class="unit-field" dir="ltr"><input name="disk" inputmode="decimal" placeholder="۵۰" dir="ltr"><span lang="en">GiB</span></span>
+          <label>سیستم‌عامل
+            <select name="os" lang="en">
+              <option value="windows">Windows</option>
+              <option value="linux">Linux</option>
+              <option value="mac">&#x2066;macOS · Apple Silicon&#x2069;</option>
+            </select>
           </label>
-          <label>هسته‌های فیزیکی پردازنده <small>اختیاری</small>
-            <input name="cores" inputmode="numeric" placeholder="خودکار" dir="auto">
+          <label>نوع پردازش
+            <select name="accelerator">
+              <option value="cpu">فقط پردازنده</option>
+              <option value="nvidia">کارت مجزا — &#x2066;NVIDIA&#x2069;</option>
+              <option value="amd">کارت مجزا — &#x2066;AMD&#x2069;</option>
+              <option value="intel">کارت مجزا — &#x2066;Intel Arc&#x2069;</option>
+              <option value="shared">گرافیک مجتمع · حافظهٔ اشتراکی</option>
+              <option value="apple" hidden>حافظهٔ یکپارچه — &#x2066;Apple Silicon&#x2069;</option>
+            </select>
+          </label>
+          <label><span id="ram-label">حافظهٔ سیستم</span> <bdi id="ram-abbr" class="label-term" dir="ltr" lang="en">RAM</bdi>
+            <span class="unit-field" dir="ltr"><input name="ram" inputmode="decimal" value="۱۶" required dir="ltr" aria-labelledby="ram-label ram-abbr" aria-describedby="memory-note"><span lang="en">GiB</span></span>
+          </label>
+          <label id="vram-field" hidden>حافظهٔ گرافیکی <bdi class="label-term" dir="ltr" lang="en">VRAM</bdi>
+            <span class="unit-field" dir="ltr"><input name="vram" inputmode="decimal" placeholder="۸" dir="ltr"><span lang="en">GiB</span></span>
+          </label>
+          <label>طول زمینه <bdi class="label-term" dir="ltr" lang="en">Context</bdi>
+            <select name="context">
+              <option value="2048">۲٬۰۴۸ توکن</option>
+              <option value="4096" selected>۴٬۰۹۶ توکن</option>
+              <option value="8192">۸٬۱۹۲ توکن</option>
+              <option value="16384">۱۶٬۳۸۴ توکن</option>
+              <option value="32768">۳۲٬۷۶۸ توکن</option>
+            </select>
+          </label>
+          <label>اولویت
+            <select name="priority">
+              <option value="balanced">تعادل حافظه و اندازهٔ مدل</option>
+              <option value="speed">مدل سبک‌تر در هر حالت اجرا</option>
+              <option value="capacity">مدل بزرگ‌تر بر اساس حجم فایل</option>
+            </select>
           </label>
         </div>
-      </details>
-      <p class="error" id="error" role="alert" hidden></p>
-      <div class="form-footer">
-        <button type="submit">نمایش مدل‌ها <span aria-hidden="true">←</span></button>
-        <p>محاسبه در همین مرورگر انجام می‌شود.</p>
-      </div>
-    </form>
+        <p id="memory-note" class="hint">اعداد حافظه را از مشخصات دستگاه وارد کنید. ارقام فارسی و انگلیسی پذیرفته می‌شوند.</p>
+        <details class="advanced">
+          <summary>فضای دیسک و هسته‌های پردازنده</summary>
+          <div class="fields">
+            <label>فضای آزاد دیسک <small>اختیاری</small>
+              <span class="unit-field" dir="ltr"><input name="disk" inputmode="decimal" placeholder="۵۰" dir="ltr"><span lang="en">GiB</span></span>
+            </label>
+            <label>هسته‌های فیزیکی پردازنده <small>اختیاری</small>
+              <input name="cores" inputmode="numeric" placeholder="خودکار" dir="auto">
+            </label>
+          </div>
+        </details>
+        <p class="error" id="error" role="alert" hidden></p>
+        <div class="form-footer">
+          <button type="submit">نمایش مدل‌ها <span aria-hidden="true">←</span></button>
+          <p>محاسبه در همین مرورگر انجام می‌شود.</p>
+        </div>
+      </form>
+      <aside class="presets" aria-labelledby="preset-heading">
+        <div class="preset-heading">
+          <h2 id="preset-heading">شروع سریع</h2>
+          <p>بعد از انتخاب، می‌توانی اعداد را تغییر بدهی.</p>
+        </div>
+        <button type="button" class="preset preset-cpu" data-preset="laptop" aria-pressed="false">
+          <span><strong>لپ‌تاپ اقتصادی</strong><small>فقط پردازنده</small></span>
+          <bdi dir="ltr">8 GiB</bdi>
+        </button>
+        <button type="button" class="preset preset-gpu" data-preset="desktop" aria-pressed="false">
+          <span><strong>رایانهٔ رومیزی</strong><small>۱۶ گیگ رم و ۸ گیگ حافظهٔ گرافیکی</small></span>
+          <bdi dir="ltr" lang="en">NVIDIA</bdi>
+        </button>
+        <button type="button" class="preset preset-mac" data-preset="mac" aria-pressed="false">
+          <span><strong>مک با تراشهٔ اپل</strong><small>حافظهٔ یکپارچه</small></span>
+          <bdi dir="ltr">16 GiB</bdi>
+        </button>
+      </aside>
+    </div>
 
     <section id="results" aria-labelledby="result-heading" class="results" hidden>
       <div class="section-heading">

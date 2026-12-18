@@ -1,51 +1,54 @@
-<div align="center">
-
-<a href="https://cynetx.github.io/CYNET-UNCAGED/">
-  <img src="assets/uncaged-cover.webp" alt="تراشهٔ CYNET-UNCAGED با هستهٔ سبز روی مدار بنفش" width="960">
-</a>
+<div align="center" dir="rtl">
 
 <h1 dir="ltr">CYNET-UNCAGED</h1>
-
-<p dir="rtl"><strong>مدل محلی مناسب سیستم خودت را پیدا کن.</strong></p>
-<p dir="rtl">مدل‌های <span dir="ltr">GGUF</span>، لینک دانلود نسخهٔ دقیق و تنظیمات اجرا برای <span dir="ltr">LM Studio</span>.</p>
-
-<p dir="rtl">
-  <strong><a href="https://cynetx.github.io/CYNET-UNCAGED/">ورود به انتخاب‌گر مدل ↗</a></strong>
-  &nbsp; · &nbsp; <a href="#انتخاب-سریع">مدل‌ها و دانلود</a>
-  &nbsp; · &nbsp; <a href="docs/run.md">راهنمای اجرا</a>
-</p>
+<h3>مدل محلی برای سخت‌افزار تو</h3>
+<p><kbd dir="ltr">GGUF</kbd> &nbsp; <kbd dir="ltr">LM Studio</kbd> &nbsp; <kbd>انتخاب بر اساس حافظه</kbd></p>
 
 </div>
 
+> [!TIP]
+> <p dir="rtl" align="right"><strong><a href="https://cynetx.github.io/CYNET-UNCAGED/">⚡ باز کردن انتخاب‌گر مدل</a></strong><br>مشخصات دستگاهت را وارد کن و فایل سازگار و تنظیمات قابل کپی <span dir="ltr">LM Studio</span> را بگیر.</p>
+
 <div dir="rtl" align="right">
 
-## انتخاب سریع
+<table dir="rtl">
+<tbody>
+<tr>
+<td width="50%" align="right" valign="top"><strong>🔵 انتخاب سریع</strong><br>مدل مناسب کامپیوتر، لپ‌تاپ یا مک را ببین.<br><a href="#انتخاب-سریع">رفتن به مدل‌ها ←</a></td>
+<td width="50%" align="right" valign="top"><strong>🟣 راهنمای اجرا</strong><br>دانلود فایل، بارگذاری و تنظیم حافظه.<br><a href="docs/run.md">باز کردن راهنما ←</a></td>
+</tr>
+<tr>
+<td align="right" valign="top"><strong>🟢 نسخهٔ آفلاین</strong><br>از دکمهٔ <span dir="ltr">Download raw file</span> استفاده کن.<br><a href="docs/index.html">دریافت فایل انتخاب‌گر ←</a></td>
+<td align="right" valign="top"><strong>🟠 منابع و آزمون</strong><br>هش فایل‌ها، منشأ مدل‌ها و روش برآورد حافظه.<br><a href="docs/verification.md">دیدن منابع و روش آزمون ←</a></td>
+</tr>
+</tbody>
+</table>
 
-مشخصات دستگاه را در انتخاب‌گر وارد کن. برای هر مدل، میزان انتقال لایه‌ها به کارت گرافیک، طول زمینه و تنظیمات قابل کپی نمایش داده می‌شود.
+## انتخاب سریع
 
 <table dir="rtl">
   <thead>
     <tr>
-      <th align="right">دستگاه</th>
+      <th align="right">ردهٔ سخت‌افزار</th>
       <th align="right">مدل‌های شروع</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="right">لپ‌تاپ یا سیستم سبک با ۴ تا ۸ گیگ رم</td>
+      <td align="right">🟢 <strong>اقتصادی</strong><br>۴ تا ۸ گیگ رم</td>
       <td align="right"><span dir="ltr">Qwen3.5 0.8B / 2B / 4B</span>، بسته به حافظهٔ آزاد</td>
     </tr>
     <tr>
-      <td align="right">۱۶ گیگ رم و ۶ تا ۱۲ گیگ حافظهٔ گرافیکی</td>
+      <td align="right">🔵 <strong>متعادل</strong><br>۱۶ گیگ رم و ۶ تا ۱۲ گیگ حافظهٔ گرافیکی</td>
       <td align="right"><span dir="ltr">Gemma 4 E4B</span>، <span dir="ltr">Qwen3.5 9B</span> یا <span dir="ltr">Gemma 4 12B</span></td>
     </tr>
     <tr>
-      <td align="right">۳۲ گیگ رم و ۱۶ تا ۲۴ گیگ حافظهٔ گرافیکی</td>
+      <td align="right">🟣 <strong>حرفه‌ای</strong><br>۳۲ گیگ رم و ۱۶ تا ۲۴ گیگ حافظهٔ گرافیکی</td>
       <td align="right"><span dir="ltr">Mistral Small 24B</span> یا <span dir="ltr">Qwen3.8 27B</span>؛ با حافظهٔ گرافیکی کمتر، اجرای ترکیبی را بررسی کن</td>
     </tr>
     <tr>
-      <td align="right">مک با تراشهٔ اپل یا ورک‌استیشن</td>
-      <td align="right">در انتخاب‌گر ظرفیت حافظهٔ یکپارچه یا رم و حافظهٔ گرافیکی اختصاصی را وارد کن</td>
+      <td align="right">🟠 <strong>مک و ورک‌استیشن</strong></td>
+      <td align="right">ظرفیت حافظهٔ یکپارچه یا رم و حافظهٔ گرافیکی اختصاصی را در انتخاب‌گر وارد کن.</td>
     </tr>
   </tbody>
 </table>
@@ -130,16 +133,11 @@
 </details>
 <!-- catalog:end -->
 
-## اجرای مدل
+## منابع پروژه
 
-- [راهنمای LM Studio](docs/run.md#lm-studio) برای وارد کردن فایل، تنظیم حافظه و شروع گفتگو.
-- [راهنمای Ollama](docs/run.md#ollama) و [فرمان‌های llama.cpp](docs/run.md#llamacpp) برای اجرا از خط فرمان.
-- [نسخهٔ آفلاین انتخاب‌گر](docs/index.html) را با <span dir="ltr">Download raw file</span> ذخیره کن و در مرورگر باز کن. محاسبه روی دستگاه خودت انجام می‌شود.
-
-## منابع و بررسی داده‌ها
-
-اندازهٔ فایل‌ها از فرادادهٔ <span dir="ltr">Hugging Face</span> می‌آید. پیشنهادهای حافظه نقطهٔ شروع‌اند و به درایور، نسخهٔ موتور اجرا و حافظهٔ آزاد دستگاه بستگی دارند.
-
-[کاتالوگ و هش فایل‌ها](catalog.json) · [منشأ مدل‌ها و روش آزمون](docs/verification.md) · [بررسی خودکار کاتالوگ](https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml)
+[کاتالوگ و هش فایل‌ها](catalog.json) · [راهنمای LM Studio](docs/run.md#lm-studio) · [راهنمای Ollama](docs/run.md#ollama) · [فرمان‌های llama.cpp](docs/run.md#llamacpp) · [بررسی خودکار کاتالوگ](https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml)
 
 </div>
+
+> [!NOTE]
+> <p dir="rtl" align="right">حجم فایل از فرادادهٔ <span dir="ltr">Hugging Face</span> می‌آید. مصرف حافظه هنگام اجرا به طول زمینه، درایور و حافظهٔ آزاد دستگاه بستگی دارد.</p>

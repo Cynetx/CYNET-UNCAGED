@@ -28,7 +28,6 @@ def main():
         "STYLES": read(SOURCE / "style.css").replace(
             "/* FONT */", data_url("Vazirmatn.woff2", "font/woff2")
         ),
-        "COVER": data_url("uncaged-cover.webp", "image/webp"),
         "FONT LICENSE": read(ASSETS / "Vazirmatn-OFL.txt"),
         "CATALOG": read(ROOT / "catalog.json").replace("<", "\\u003c"),
         "SCRIPT": read(SOURCE / "recommend.mjs") + "\n" + read(SOURCE / "ui.js"),

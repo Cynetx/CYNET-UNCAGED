@@ -6,6 +6,12 @@ const results = document.getElementById("results");
 const cards = document.getElementById("cards");
 const feedback = document.getElementById("feedback");
 const format = new Intl.NumberFormat("fa-IR");
+const presets = {
+  laptop: { os: "windows", accelerator: "cpu", ram: 8, vram: "" },
+  desktop: { os: "windows", accelerator: "nvidia", ram: 16, vram: 8 },
+  mac: { os: "mac", accelerator: "apple", ram: 16, vram: "" },
+};
+const presetButtons = document.querySelectorAll("[data-preset]");
 const modeLabels = {
   gpu: "کارت گرافیک", hybrid: "پردازنده و کارت گرافیک", cpu: "فقط پردازنده",
   shared: "گرافیک مجتمع", unified: "حافظهٔ یکپارچه",
@@ -69,6 +75,22 @@ function syncHardware() {
     : "ظرفیت کل حافظهٔ سیستم را وارد کن. ارقام فارسی و انگلیسی هر دو پذیرفته می‌شوند.";
 }
 
+function showMemory() {
+  const ram = parseCapacity(fields.ram.value);
+  const vram = fields.vram.disabled ? 0 : parseCapacity(fields.vram.value);
+  const validRam = ram >= 2 && ram <= 512;
+  const validVram = vram >= 1 && vram <= 256;
+  const shared = ["apple", "shared"].includes(fields.accelerator.value);
+  const scale = Math.max(8, validRam ? ram : 0, validVram ? vram : 0);
+  const liveVram = document.getElementById("live-vram");
+  document.getElementById("live-ram-label").textContent = shared ? "حافظهٔ مشترک سیستم" : "حافظهٔ سیستم";
+  document.getElementById("live-ram").textContent = validRam ? `${format.format(ram)} GiB` : "—";
+  liveVram.textContent = validVram ? `${format.format(vram)} GiB` : shared ? "اشتراکی" : "—";
+  liveVram.dir = validVram ? "ltr" : "rtl";
+  document.getElementById("ram-bar").style.setProperty("--capacity", `${validRam ? 100 * ram / scale : 0}%`);
+  document.getElementById("vram-bar").style.setProperty("--capacity", `${validVram ? 100 * vram / scale : 0}%`);
+}
+
 function configuration({ model, settings }) {
   const reasoning = model.profile.startsWith("qwen") || model.profile.startsWith("gemma");
   const samplingLabels = {
@@ -114,6 +136,7 @@ async function copySettings(button, text) {
 function modelCard(result, index) {
   const { model, settings } = result;
   const article = el("article", index === 0 ? "card featured" : "card");
+  article.dataset.mode = settings.mode;
   const meta = el("div", "card-meta");
   meta.append(el("span", "mode", modeLabels[settings.mode]));
   if (index === 0) meta.append(el("span", "first", "پیشنهاد اول"));
@@ -182,13 +205,31 @@ function modelCard(result, index) {
 
 form.addEventListener("change", event => {
   if (event.target === fields.os || event.target === fields.accelerator) syncHardware();
+  showMemory();
   results.hidden = true;
 });
 form.addEventListener("input", event => {
   event.target.removeAttribute("aria-invalid");
+  if (Object.hasOwn(presets.laptop, event.target.name)) {
+    for (const button of presetButtons) button.setAttribute("aria-pressed", "false");
+    showMemory();
+  }
   error.hidden = true;
   results.hidden = true;
 });
+for (const button of presetButtons) {
+  button.addEventListener("click", () => {
+    for (const [name, value] of Object.entries(presets[button.dataset.preset])) {
+      fields[name].value = typeof value === "number" ? format.format(value) : value;
+      fields[name].removeAttribute("aria-invalid");
+    }
+    for (const preset of presetButtons) preset.setAttribute("aria-pressed", String(preset === button));
+    syncHardware();
+    showMemory();
+    results.hidden = true;
+    error.hidden = true;
+  });
+}
 form.addEventListener("submit", event => {
   event.preventDefault();
   error.hidden = true;
@@ -229,3 +270,4 @@ const date = el("bdi", "", catalog.verified_on);
 date.dir = "ltr";
 document.getElementById("catalog-date").append("بررسی فایل‌ها در ", date);
 syncHardware();
+showMemory();
