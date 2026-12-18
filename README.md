@@ -4,10 +4,17 @@
 
 <p><strong>روی همین سیستم اجراش کن.</strong><br>مدل محلی <span dir="ltr">GGUF</span> را پیدا کن و تنظیمات آمادهٔ <span dir="ltr">LM Studio</span> را بگیر.</p>
 
-<p>
-  <a href="https://cynetx.github.io/CYNET-UNCAGED/"><strong>⚡ پیدا کردن مدل برای سیستم من</strong></a>
-  &nbsp;·&nbsp; <a href="#دانلود-مدل‌ها">دانلود مدل‌ها</a>
-  &nbsp;·&nbsp; <a href="docs/run.md#lm-studio">نصب و اجرا</a>
+<p dir="rtl">
+  <a href="https://cynetx.github.io/CYNET-UNCAGED/"><img alt="انتخاب مدل" height="24" src="https://img.shields.io/badge/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%20%D9%85%D8%AF%D9%84-6D28D9?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white"></a>
+  <a href="#دانلود-مدل‌ها"><img alt="دانلود مدل‌ها" height="24" src="https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%20%D9%85%D8%AF%D9%84%E2%80%8C%D9%87%D8%A7-075985?style=for-the-badge&amp;logo=huggingface&amp;logoColor=white"></a>
+  <a href="docs/run.md#lm-studio"><img alt="راهنمای نصب" height="24" src="https://img.shields.io/badge/%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%86%D8%B5%D8%A8-047857?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white"></a>
+  <a href="docs/index.html"><img alt="نسخه آفلاین" height="24" src="https://img.shields.io/badge/%D9%86%D8%B3%D8%AE%D9%87%20%D8%A2%D9%81%D9%84%D8%A7%DB%8C%D9%86-A84314?style=for-the-badge&amp;logo=html5&amp;logoColor=white"></a>
+</p>
+
+<p dir="rtl">
+  <a href="https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml"><img alt="وضعیت بررسی کاتالوگ" height="20" src="https://img.shields.io/github/actions/workflow/status/Cynetx/CYNET-UNCAGED/catalog.yml?branch=main&amp;label=catalog&amp;style=flat-square&amp;labelColor=1E293B"></a>
+  <a href="#دانلود-مدل‌ها"><img alt="فرمت GGUF، کوانت Q4_K_M" height="20" src="https://img.shields.io/badge/GGUF-Q4__K__M-1D4ED8?style=flat-square&amp;labelColor=1E293B"></a>
+  <a href="LICENSE"><img alt="مجوز MIT" height="20" src="https://img.shields.io/badge/License-MIT-C2410C?style=flat-square&amp;labelColor=1E293B"></a>
 </p>
 
 ### انتخاب سریع
@@ -15,7 +22,7 @@
 سیستمت به کدوم نزدیک‌تره؟ همون گزینه رو باز کن.
 
 <details dir="rtl" open>
-<summary>🟢 <strong>لپ‌تاپ یا سیستم سبک</strong> &nbsp; <kbd>۴ تا ۸ گیگ رم</kbd></summary>
+<summary>🟢 <strong>لپ‌تاپ یا سیستم سبک</strong> &nbsp; <img height="18" alt="۴ تا ۸ گیگ رم" src="https://img.shields.io/badge/RAM-4%20to%208%20GiB-047857?style=flat-square&amp;labelColor=1E293B"></summary>
 
 با <span dir="ltr"><strong>Qwen3.5 2B</strong></span> شروع کن. اگر حافظه خیلی محدوده، <span dir="ltr">0.8B</span> سبک‌تره. با ۸ گیگ رم و حافظهٔ آزاد کافی، <span dir="ltr">4B</span> هم گزینهٔ بعدیه.
 
@@ -24,7 +31,9 @@
 </details>
 
 <details dir="rtl">
-<summary>🔵 <strong>سیستم میان‌رده</strong> &nbsp; <kbd>۱۶ گیگ رم</kbd> <kbd>۶ تا ۱۲ گیگ حافظهٔ گرافیکی</kbd></summary>
+<summary>🔵 <strong>سیستم میان‌رده</strong> &nbsp; <img height="18" alt="۶ تا ۱۲ گیگ حافظهٔ گرافیکی، پیشنهاد رم ۱۶ گیگ" src="https://img.shields.io/badge/VRAM-6%20to%2012%20GiB-1D4ED8?style=flat-square&amp;labelColor=1E293B"></summary>
+
+<kbd>۱۶ گیگ رم</kbd> برای این رده
 
 <span dir="ltr"><strong>Qwen3.5 9B</strong></span> و <span dir="ltr">Gemma 4 E4B</span> گزینه‌های شروع‌اند. با حافظهٔ گرافیکی بیشتر، <span dir="ltr">Gemma 4 12B</span> را هم در انتخاب‌گر بررسی کن.
 
@@ -33,7 +42,9 @@
 </details>
 
 <details dir="rtl">
-<summary>🟣 <strong>سیستم پرقدرت</strong> &nbsp; <kbd>۳۲ گیگ رم</kbd> <kbd>۱۶ تا ۲۴ گیگ حافظهٔ گرافیکی</kbd></summary>
+<summary>🟣 <strong>سیستم پرقدرت</strong> &nbsp; <img height="18" alt="۱۶ تا ۲۴ گیگ حافظهٔ گرافیکی، پیشنهاد رم ۳۲ گیگ" src="https://img.shields.io/badge/VRAM-16%20to%2024%20GiB-6D28D9?style=flat-square&amp;labelColor=1E293B"></summary>
+
+<kbd>۳۲ گیگ رم</kbd> برای این رده
 
 <span dir="ltr"><strong>Mistral Small 24B</strong></span> یا <span dir="ltr"><strong>Qwen3.8 27B</strong></span> را بررسی کن. وقتی حافظهٔ کارت کم می‌آید، انتخاب‌گر می‌تواند اجرای ترکیبی پردازنده و کارت گرافیک را پیشنهاد بدهد.
 
@@ -42,7 +53,7 @@
 </details>
 
 <details dir="rtl">
-<summary>🟠 <strong>مک با تراشهٔ اپل یا ورک‌استیشن</strong></summary>
+<summary>🟠 <strong>مک با تراشهٔ اپل یا ورک‌استیشن</strong> &nbsp; <img height="18" alt="حافظهٔ یکپارچه در مک" src="https://img.shields.io/badge/Apple-Silicon-A84314?style=flat-square&amp;labelColor=1E293B"></summary>
 
 روی مک، ظرفیت کل حافظهٔ یکپارچه را وارد کن. روی ورک‌استیشن، رم و حافظهٔ اختصاصی کارت را جداگانه وارد کن تا مدل‌های سنگین‌تر هم بر اساس حافظهٔ واقعی بررسی شوند.
 
