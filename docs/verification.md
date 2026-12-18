@@ -60,3 +60,12 @@ python3 scripts/check_catalog.py
 اگر ناشر فایل را عوض کرد، بعد از بازبینی نسخهٔ جدید، revision، بایت و SHA-256 را در کاتالوگ به‌روز کنید و `python3 scripts/check_catalog.py --write-readme` را اجرا کنید. تاریخ `verified_on` تاریخ آخرین بررسی ثبت‌شده است.
 
 پس از تغییر کاتالوگ یا کد انتخاب‌گر، فایل وب و آفلاین را با `python3 scripts/build_picker.py` دوباره بسازید.
+
+نسخهٔ آفلاین `docs/index.html` روی `main` است و GitHub Pages فایل `index.html` را از شاخهٔ `gh-pages` منتشر می‌کند. پس از ثبت و پوش نسخهٔ بازسازی‌شده روی `main`، فایل وب را با این فرمان‌ها منتشر کنید:
+
+```bash
+git fetch origin main gh-pages
+pages_tree=$(git ls-tree origin/main:docs index.html | git mktree)
+pages_commit=$(git commit-tree "$pages_tree" -p origin/gh-pages -m "Update model picker")
+git push origin "$pages_commit:refs/heads/gh-pages"
+```
