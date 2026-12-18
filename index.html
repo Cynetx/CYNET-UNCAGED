@@ -176,6 +176,10 @@ button:hover,.download:hover { filter: brightness(.96); }
 .method { margin-block: 1.45rem 1.1rem; }
 .method p { max-width: 65em; margin-block-start: .42rem; color: var(--soft); font-size: .85rem; }
 .footer { flex-wrap: wrap; padding-block: .85rem 1.35rem; border-block-start: 1px solid var(--line); color: var(--soft); font-size: .79rem; }
+.socials { display: flex; align-items: center; gap: .85rem; }
+.socials a { display: inline-flex; color: var(--soft); }
+.socials a:hover { color: var(--primary); }
+.socials svg { inline-size: 1.05rem; block-size: 1.05rem; }
 .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 @media (max-width: 810px) {
@@ -209,6 +213,96 @@ button:hover,.download:hover { filter: brightness(.96); }
   .bar i { transition: inline-size .2s ease; }
   :where(.preset,button,.download,select,input) { transition: background-color .15s ease, border-color .15s ease, filter .15s ease; }
 }
+
+/* Guided hardware entry */
+.hero-guide { margin-block-start: .75rem; min-block-size: 40px; padding: .34rem .73rem; font-size: .83rem; }
+.guide-trigger { min-block-size: 37px; padding: .32rem .58rem; border-color: #d8cef6; background: var(--lavender); color: var(--primary-dark); font-size: .78rem; }
+.guide-trigger span { display: grid; place-items: center; inline-size: 1.16rem; block-size: 1.16rem; border-radius: 50%; background: var(--primary); color: #fff; }
+.guide {
+  inline-size: min(580px, calc(100% - 24px));
+  max-block-size: calc(100dvh - 24px);
+  padding: 0; border: 1px solid #ddd3ff; border-radius: 20px;
+  color: var(--ink); background: #fff; box-shadow: 0 15px 60px #21164f3b;
+}
+.guide::backdrop { background: #22143e99; backdrop-filter: blur(3px); }
+html:has(.guide[open]) { overflow: hidden; }
+.guide-form { padding: clamp(.85rem, 4vw, 1.45rem); }
+.guide-header { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.guide-header h2:focus { outline: none; }
+.guide-kicker { color: var(--primary-dark); font-size: .78rem; font-weight: 750; }
+.guide-close { min-block-size: 34px; inline-size: 34px; padding: 0; border-radius: .62rem; background: #f1eef9; color: var(--ink); font: 600 1.35rem/1 var(--sans); }
+.guide-progress { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .38rem; padding: 0; margin: .85rem 0; list-style: none; }
+.guide-progress li { display: flex; align-items: center; gap: .42rem; border-radius: .55rem; padding: .35rem .47rem; color: var(--soft); background: #f4f1fb; font-size: .76rem; }
+.guide-progress li > span:first-child { min-inline-size: 1.24rem; border-radius: 50%; background: #fff; text-align: center; font-weight: 780; }
+.guide-progress [aria-current="step"] { color: #fff; background: var(--primary); font-weight: 720; }
+.guide-progress [aria-current="step"] > span:first-child { color: var(--primary-dark); }
+.guide-lead { color: var(--soft); font-size: .88rem; margin-block-end: .48rem; }
+.guide-options { display: grid; gap: .45rem; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.guide-choice {
+  position: relative; display: flex; align-items: center; gap: .67rem; cursor: pointer;
+  min-block-size: 61px; padding: .43rem .65rem .43rem 2rem; border: 1px solid var(--line); border-radius: .67rem;
+  background: #fdfcff;
+}
+.guide-choice:has(input:checked) { border-color: var(--primary); background: #f2edff; }
+.guide-choice input { margin: 0; padding: 0; min-block-size: auto; inline-size: .95rem; block-size: .95rem; accent-color: var(--primary); position: absolute; inset-inline-end: .72rem; }
+.guide-choice strong,.guide-choice small { display: block; margin: 0; }
+.guide-choice small { font-size: .73rem; }
+.guide-choice-icon { display: grid; place-items: center; flex: none; inline-size: 2rem; block-size: 2rem; border-radius: .58rem; font: 750 1.08rem/1 var(--mono); }
+.windows-icon { color: #125270; background: var(--cyan); }
+.mac-icon { color: #392780; background: var(--lavender); }
+.linux-icon { color: #125440; background: var(--mint); direction: ltr; }
+.guide-route { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .38rem; margin-block: .42rem; font-size: .77rem; }
+.guide-route span,.guide-route kbd { padding: .23rem .48rem; border-radius: .33rem; background: #f1ecfd; color: var(--primary-dark); }
+.guide-route i { color: var(--primary-dark); font-style: normal; }
+.guide-example,.guide-command {
+  padding: .53rem .65rem; border: 1px solid #cddceb; border-radius: .58rem;
+  background: #eef7ff; color: #163f62; font: .78rem/1.55 var(--mono);
+}
+.guide-example { display: flex; justify-content: space-between; align-items: baseline; gap: .45rem; margin-block: .4rem; }
+.guide-example strong { text-align: end; }
+.guide-example mark { padding: .05rem .2rem; border-radius: .2rem; background: #d1f2d9; color: #185640; }
+.guide-command { display: block; overflow-wrap: anywhere; margin-block: .28rem; }
+.guide-command-row { display: flex; align-items: center; gap: .45rem; }
+.guide-command-row > code { flex: 1; min-inline-size: 0; }
+.guide-command-row > .copy-fallback { flex: 1; min-inline-size: 0; }
+.guide-copy { flex: none; min-block-size: 32px; padding: .2rem .38rem; font-size: .73rem; }
+.guide-more,.guide-chip { margin-block-start: .65rem; }
+.guide-value { display: grid; grid-template-columns: minmax(0,1fr) 80px; gap: .5rem; margin-block-start: .66rem; }
+.guide-value select { padding-inline: .3rem; }
+.guide-footer { display: flex; justify-content: flex-end; gap: .6rem; margin-block-start: 1rem; }
+.guide-back { border-color: var(--line); background: #fff; color: var(--primary-dark); }
+.guide-footer button { min-inline-size: 86px; }
+.guide-recap { padding: .6rem .8rem; border: 1px solid #d0bfff; border-radius: .8rem; background: #f2ecff; }
+.guide-recap strong { display: block; width: max-content; color: var(--primary-dark); font-size: 1.45rem; }
+.guide-recap p,.guide-note { color: var(--soft); font-size: .85rem; }
+.guide-note { margin-block-start: .46rem; }
+@media (max-width: 420px) {
+  .guide-progress li { font-size: .71rem; }
+  .guide-trigger { gap: .27rem; padding-inline: .32rem; }
+  .guide-trigger span { display: none; }
+  .guide-example { font-size: .68rem; }
+}
+
+/* Persian response comparison */
+.persian-samples { margin-block: 1.35rem; scroll-margin-top: 1rem; }
+.sample-choices { display: flex; align-items: center; gap: .38rem; flex-wrap: wrap; margin-block: .65rem .5rem; }
+.sample-choice { min-block-size: 36px; padding: .23rem .65rem; color: var(--primary-dark); background: var(--lavender); font-size: .84rem; }
+.sample-choice[aria-pressed="true"] { color: #fff; background: var(--primary); }
+.sample-prompt { padding: .67rem .8rem; border-radius: .77rem; background: #f1edfc; }
+.sample-prompt-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.sample-prompt-header .copy-fallback { direction: rtl; flex: 1; min-inline-size: 0; }
+.sample-prompt-header h3,.sample-model { font-size: .96rem; }
+.sample-copy { min-block-size: 32px; padding: .24rem .55rem; font-size: .76rem; }
+.sample-prompt blockquote,.sample-answer { margin: .45rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .89rem; }
+.sample-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .62rem; margin-block-start: .63rem; }
+.sample-card { min-inline-size: 0; padding: .72rem .8rem; border: 1px solid #dcd4f3; border-radius: .77rem; background: #fdfcff; }
+.sample-model { text-align: right; }
+.sample-quant { color: var(--soft); display: inline-block; font: .7rem/1 var(--mono); }
+.sample-answer { color: var(--ink); }
+.sample-method { margin-block-start: .8rem; }
+@media (max-width: 580px) {
+  .sample-cards { grid-template-columns: minmax(0,1fr); }
+}
 </style>
 </head>
 <body>
@@ -217,6 +311,7 @@ button:hover,.download:hover { filter: brightness(.96); }
       <a href="https://github.com/Cynetx/CYNET-UNCAGED" class="brand" dir="ltr" lang="en"><i aria-hidden="true"></i> CYNET-UNCAGED</a>
       <nav aria-label="راهنما">
         <a href="https://github.com/Cynetx/CYNET-UNCAGED#انتخاب-سریع">کاتالوگ مدل‌ها</a>
+        <a id="samples-link" href="#persian-samples" hidden>نمونه پاسخ</a>
         <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/run.md#lm-studio">راهنمای اجرا <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -227,6 +322,7 @@ button:hover,.download:hover { filter: brightness(.96); }
       <div class="hero-copy">
         <h1 id="hero-title">مدل مناسب،<br><span>برای سیستم تو</span></h1>
         <p>سخت‌افزارت را وارد کن. مدل سازگار، لینک دانلود و تنظیمات <bdi dir="ltr" lang="en">LM Studio</bdi> را یک‌جا بگیر.</p>
+        <button class="hero-guide" data-open-guide type="button" aria-haspopup="dialog">پیدا کردن مشخصات دستگاه <span aria-hidden="true">←</span></button>
       </div>
       <section class="memory-panel" aria-labelledby="memory-title">
         <div class="memory-header">
@@ -250,6 +346,9 @@ button:hover,.download:hover { filter: brightness(.96); }
       <form id="hardware" class="panel" novalidate>
         <div class="panel-heading">
           <h2>مشخصات سیستم</h2>
+          <button id="guide-trigger" class="guide-trigger" data-open-guide type="button" aria-haspopup="dialog">
+            <span aria-hidden="true">؟</span> مشخصاتم رو نمی‌دونم
+          </button>
         </div>
         <div class="fields">
           <label>سیستم‌عامل
@@ -338,6 +437,24 @@ button:hover,.download:hover { filter: brightness(.96); }
       <p id="summary" class="hint" role="status"></p>
       <div id="cards" class="cards"></div>
     </section>
+    <section id="persian-samples" class="persian-samples panel" aria-labelledby="sample-heading" hidden>
+      <div class="section-heading">
+        <h2 id="sample-heading">نمونه پاسخ فارسی</h2>
+        <span class="count">خروجی ثبت‌شده</span>
+      </div>
+      <p class="hint">یک درخواست، چند خروجی. رعایت جزئیات و روانی متن را کنار هم ببین.</p>
+      <div class="sample-choices" id="sample-choices" role="group" aria-label="نوع درخواست آزمایشی"></div>
+      <div class="sample-prompt">
+        <div class="sample-prompt-header">
+          <h3>درخواست یکسان</h3>
+          <button class="copy sample-copy" id="sample-copy" type="button">کپی درخواست</button>
+        </div>
+        <blockquote id="sample-prompt"></blockquote>
+      </div>
+      <div class="sample-cards" id="sample-cards" aria-live="polite"></div>
+      <p class="hint sample-method"><span id="sample-run"></span> · <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/verification.md#persian-samples">روش اجرا و فایل داده‌ها ↗</a></p>
+    </section>
+
     <p id="feedback" class="sr-only" role="status"></p>
     <noscript><p class="notice">برای انتخاب‌گر <bdi dir="ltr" lang="en">JavaScript</bdi> را فعال کن یا <a href="https://github.com/Cynetx/CYNET-UNCAGED#readme">جدول مدل‌ها</a> را ببین.</p></noscript>
 
@@ -347,7 +464,163 @@ button:hover,.download:hover { filter: brightness(.96); }
       <p><a href="https://lmstudio.ai/docs/app/system-requirements">پیش‌نیازهای LM Studio</a> <span aria-hidden="true"> · </span> <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/verification.md">منابع و روش محاسبه</a></p>
     </details>
   </main>
-  <footer class="shell footer"><span id="catalog-date"></span><a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/catalog.json">کاتالوگ و هش فایل‌ها</a></footer>
+  <footer class="shell footer">
+    <span id="catalog-date"></span>
+    <span class="socials" aria-label="شبکه‌های اجتماعی ساینت">
+      <a href="https://cynetx.ir" title="وب‌سایت ساینت" aria-label="وب‌سایت ساینت">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@cynetxir" title="YouTube @cynetxir" aria-label="یوتیوب ساینت">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="https://t.me/cynetx" title="Telegram @cynetx" aria-label="تلگرام ساینت">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+      <a href="https://t.me/ognorah" title="پشتیبانی @ognorah" aria-label="پشتیبانی تلگرام">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/></svg>
+      </a>
+      <a href="https://forum.cynetx.ir" title="انجمن ساینت" aria-label="انجمن ساینت">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </a>
+      <a href="https://github.com/Cynetx" title="GitHub @Cynetx" aria-label="گیت‌هاب ساینت">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      </a>
+    </span>
+    <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/catalog.json">کاتالوگ و هش فایل‌ها</a>
+  </footer>
+  <dialog id="hardware-help" class="guide" aria-labelledby="guide-title">
+  <form id="hardware-guide" class="guide-form" novalidate>
+    <header class="guide-header">
+      <div>
+        <span class="guide-kicker">راهنمای مشخصات دستگاه</span>
+        <h2 id="guide-title" tabindex="-1">روی چه دستگاهی اجرا می‌کنی؟</h2>
+      </div>
+      <button id="guide-close" class="guide-close" type="button" aria-label="بستن راهنمای مشخصات">×</button>
+    </header>
+    <ol class="guide-progress" aria-label="مراحل راهنما">
+      <li aria-current="step"><span aria-hidden="true">۱</span> دستگاه</li>
+      <li><span aria-hidden="true">۲</span> حافظه</li>
+      <li><span aria-hidden="true">۳</span> <span id="guide-last-label">گرافیک</span></li>
+    </ol>
+
+    <section data-guide-step="0">
+      <p class="guide-lead">سیستمی را انتخاب کن که قرار است مدل روی آن اجرا شود.</p>
+      <fieldset class="guide-options">
+        <legend class="sr-only">سیستم‌عامل</legend>
+        <label class="guide-choice">
+          <input type="radio" name="platform" value="windows">
+          <span class="guide-choice-icon windows-icon" aria-hidden="true">▦</span>
+          <span><strong dir="ltr" lang="en">Windows</strong><small>کامپیوتر یا لپ‌تاپ ویندوزی</small></span>
+        </label>
+        <label class="guide-choice">
+          <input type="radio" name="platform" value="mac">
+          <span class="guide-choice-icon mac-icon" aria-hidden="true">⌘</span>
+          <span><strong dir="ltr" lang="en">macOS</strong><small>مک‌بوک، مک مینی یا آی‌مک</small></span>
+        </label>
+        <label class="guide-choice">
+          <input type="radio" name="platform" value="linux">
+          <span class="guide-choice-icon linux-icon" aria-hidden="true">›_</span>
+          <span><strong dir="ltr" lang="en">Linux</strong><small>دسکتاپ یا سرور لینوکسی</small></span>
+        </label>
+      </fieldset>
+    </section>
+
+    <section data-guide-step="1" hidden>
+      <div data-guide-platform="windows">
+        <p class="guide-lead">در تنظیمات ویندوز، از مسیر زیر ظرفیت نصب‌شده را پیدا کن.</p>
+        <div class="guide-route" dir="ltr" lang="en"><span>Settings</span><i>›</i><span>System</span><i>›</i><span>About</span></div>
+        <div class="guide-example" dir="ltr"><span>Installed RAM</span><strong>16.0 GB</strong></div>
+        <p class="hint">در این نمونه عدد قابل‌ورود <strong>۱۶</strong> است. <a href="https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device">راهنمای مایکروسافت ↗</a></p>
+      </div>
+      <div data-guide-platform="mac" hidden>
+        <p class="guide-lead">از منوی اپل در گوشهٔ صفحه، اطلاعات مک را باز کن.</p>
+        <div class="guide-route" dir="ltr" lang="en"><span>Apple menu</span><i>›</i><span>About This Mac</span><i>›</i><span>Memory</span></div>
+        <div class="guide-example" dir="ltr"><span>Chip: Apple M3</span><strong>Memory: 16 GB</strong></div>
+        <label class="guide-chip">در اطلاعات مک چه چیزی نوشته؟
+          <select name="macChip">
+            <option value="">نوع تراشه را انتخاب کن</option>
+            <option value="apple">Chip — تراشهٔ اپل مثل M1 یا M3</option>
+            <option value="intel">Processor — پردازندهٔ Intel</option>
+          </select>
+        </label>
+        <p id="guide-intel-note" class="guide-note" hidden>نسخهٔ فعلی برنامهٔ دسکتاپ روی مک‌های اینتل پشتیبانی نمی‌شود. <a href="https://lmstudio.ai/docs/app/system-requirements#macos">پیش‌نیازهای رسمی LM Studio ↗</a></p>
+      </div>
+      <div data-guide-platform="linux" hidden>
+        <p class="guide-lead">در ترمینال این فرمان را بزن و عدد ستون <bdi dir="ltr">total</bdi> از سطر <bdi dir="ltr">Mem</bdi> را بردار.</p>
+        <div class="guide-command-row">
+          <code class="guide-command" id="linux-ram-command" dir="ltr">free -m</code>
+          <button class="copy guide-copy" type="button" data-guide-copy="linux-ram-command">کپی فرمان</button>
+        </div>
+        <div class="guide-example" dir="ltr"><span>Example · Mem: total</span><strong>15840</strong></div>
+        <p class="hint">می‌توانی عدد خام را با واحد <bdi dir="ltr">MiB</bdi> وارد کنی. اگر ظرفیت را از تنظیمات دستگاه می‌دانی، <bdi dir="ltr">GiB</bdi> را انتخاب کن. <a href="https://man7.org/linux/man-pages/man1/free.1.html">راهنمای فرمان ↗</a></p>
+      </div>
+      <div class="guide-value">
+        <label><span id="guide-ram-label">ظرفیت حافظهٔ سیستم</span>
+          <input name="guideRam" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="۱۶" maxlength="12">
+        </label>
+        <label><span>واحد</span>
+          <select name="ramUnit" dir="ltr"><option value="gib">GiB</option><option value="mib">MiB</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section data-guide-step="2" hidden>
+      <div id="guide-mac-review" class="guide-recap" hidden>
+        <span>حافظهٔ یکپارچهٔ دستگاه</span>
+        <strong id="guide-mac-memory" dir="ltr"></strong>
+        <p>پردازنده و گرافیک مک از همین حافظه استفاده می‌کنند. ظرفیت جداگانه‌ای برای گرافیک وارد نمی‌کنی.</p>
+      </div>
+      <div id="guide-gpu-step">
+        <div data-guide-platform="windows">
+          <p class="guide-lead">در مدیریت وظایف، کارت موردنظر را باز کن و عدد <strong>بعد از علامت /</strong> را از حافظهٔ اختصاصی بردار.</p>
+          <div class="guide-route" dir="ltr" lang="en"><kbd>Ctrl + Shift + Esc</kbd><i>›</i><span>Performance</span><i>›</i><span>GPU</span></div>
+          <div class="guide-example" dir="ltr"><span>Dedicated GPU memory</span><strong>0.3 / <mark>8.0 GB</mark></strong></div>
+          <p class="hint">در این نمونه عدد <strong>۸</strong> را وارد کن. اگر کارت مجزا داری، حافظهٔ <bdi dir="ltr">Shared</bdi> را به آن اضافه نکن. <a href="https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/">راهنمای مایکروسافت ↗</a></p>
+        </div>
+        <div data-guide-platform="linux" hidden>
+          <p class="guide-lead">اگر نوع کارت را نمی‌دانی، در ترمینال فهرست گرافیک را ببین. برای ظرفیت، مشخصات همان کارت را بررسی کن.</p>
+          <div class="guide-command-row">
+            <code class="guide-command" id="linux-gpu-command" dir="ltr">lspci | grep -Ei 'VGA|3D|Display'</code>
+            <button class="copy guide-copy" type="button" data-guide-copy="linux-gpu-command">کپی فرمان</button>
+          </div>
+          <details class="guide-more">
+            <summary>اگر کارت NVIDIA داری</summary>
+            <div class="guide-command-row">
+              <code class="guide-command" id="linux-vram-command" dir="ltr">nvidia-smi --query-gpu=name,memory.total --format=csv,noheader</code>
+              <button class="copy guide-copy" type="button" data-guide-copy="linux-vram-command">کپی فرمان</button>
+            </div>
+            <p class="hint">عدد حافظه برحسب <bdi dir="ltr">MiB</bdi> است. <a href="https://docs.nvidia.com/deploy/nvidia-smi/">راهنمای NVIDIA ↗</a></p>
+          </details>
+        </div>
+        <label class="guide-chip">نوع گرافیک
+          <select name="guideGpu">
+            <option value="">نوع گرافیک را انتخاب کن</option>
+            <option value="nvidia">کارت مجزای NVIDIA</option>
+            <option value="amd">کارت مجزای AMD</option>
+            <option value="intel">کارت مجزای Intel Arc</option>
+            <option value="shared">گرافیک مجتمع با حافظهٔ اشتراکی</option>
+            <option value="cpu">کارت مجزا ندارم یا مطمئن نیستم · بررسی پردازنده</option>
+          </select>
+        </label>
+        <div id="guide-vram-field" class="guide-value" hidden>
+          <label>ظرفیت حافظهٔ اختصاصی کارت
+            <input name="guideVram" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="۸" maxlength="12">
+          </label>
+          <label>واحد
+            <select name="vramUnit" dir="ltr"><option value="gib">GiB</option><option value="mib">MiB</option></select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <p id="guide-error" class="error" role="alert" hidden></p>
+    <footer class="guide-footer">
+      <button id="guide-back" class="guide-back" type="button" hidden>→ قبلی</button>
+      <button id="guide-next" type="submit">ادامه <span aria-hidden="true">←</span></button>
+    </footer>
+  </form>
+</dialog>
+
   <script type="text/plain" id="font-license">Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -624,6 +897,66 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   ]
 }
 </script>
+  <script id="persian-sample-data" type="application/json">{
+  "run": {
+    "recorded_on": "2026-12-18",
+    "engine": "llama.cpp b13435",
+    "backend": "CPU",
+    "context": 4096,
+    "system": "به زبان فارسی روان و مستقیم پاسخ بده.",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0,
+      "presence_penalty": 1.5,
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "max_tokens": 160
+    }
+  },
+  "cases": [
+    {
+      "id": "summary",
+      "label": "خلاصهٔ پیام",
+      "prompt": "پیام زیر را در یک جملهٔ فارسی و روان خلاصه کن. زمان قبلی، زمان جدید و محل را دقیق نگه دار.\n\n«کارگاه نقاشی که قرار بود سه‌شنبه ساعت ۱۶ برگزار شود، به چهارشنبه ساعت ۱۸ منتقل شده است. محل برگزاری همچنان سالن شمارهٔ ۲ کتابخانه است.»",
+      "answers": [
+        {
+          "sha256": "dae6c8dbe30c8af08edd44ad756aaf6734dae53356fef0237f24e9d48d3f5bb6",
+          "text": "برنامه برگزاری «کارگاه نقاشی» از سه‌شنبه تا چهارشنبه به مدت یک روز تغییر کرده و محل برگزاری آن در سالن کتابخانه شماره ۲ ثابت می‌ماند.",
+          "finish_reason": "stop",
+          "tokens": 42
+        },
+        {
+          "sha256": "be3ccca13a9d1bc8b67165ea80bd103cd6151a37ad131183cc7ca388f78d9517",
+          "text": "همین امروز ساعت ۱۸ در سالن کتابخانه‌ی شماره ۲، کارگاه نقاشی سه‌شنبه را به چهارشنبه تغییر داد.",
+          "finish_reason": "stop",
+          "tokens": 37
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "label": "نوشتن پیام",
+      "prompt": "برای یادآوری امانت کتاب یک پیام دوستانه به زبان فارسی بنویس. در دو جمله بگو مهلت پس دادن کتاب جمعه است و اگر وقت نداشتند، می‌توانند امانت را از سایت کتابخانه تمدید کنند.",
+      "answers": [
+        {
+          "sha256": "dae6c8dbe30c8af08edd44ad756aaf6734dae53356fef0237f24e9d48d3f5bb6",
+          "text": "سلام! برای یادآوری امانت کتاب، پیامی دوستانه و مستقیم آماده کرده‌ام که دقیقاً بر ماحول جمعه تمرکز می‌کند:\n\n«همین هفته‌ای به عنوان مهلت خاص قرار می‌گیریم تا امانت شما را از دست بزنیم. اگر وقت نداشتید، می‌توانید با درخواست من به سایت کتابخانه تمدید کنید.»",
+          "finish_reason": "stop",
+          "tokens": 90
+        },
+        {
+          "sha256": "be3ccca13a9d1bc8b67165ea80bd103cd6151a37ad131183cc7ca388f78d9517",
+          "text": "برای یادآوری امانت کتاب، لطفاً مهلت ۵ روز تا جمعه برای تحویل کتاب تعیین کنید؛ در صورتی که وقت نداشته باشید، می‌توانید این امانت را از طریق سایت کتابخانه تمدید نمایید.",
+          "finish_reason": "stop",
+          "tokens": 56
+        }
+      ]
+    }
+  ]
+}
+</script>
   <script type="module">const GIB = 2 ** 30;
 const CONTEXTS = [32768, 16384, 8192, 4096, 2048, 1024];
 const DISCRETE = new Set(["nvidia", "amd", "intel"]);
@@ -722,6 +1055,8 @@ export function recommend(models, system) {
 }
 
 const catalog = JSON.parse(document.getElementById("catalog").textContent);
+const persianSamples = JSON.parse(document.getElementById("persian-sample-data").textContent);
+const testedFiles = new Set(persianSamples.cases.flatMap(example => example.answers.map(answer => answer.sha256)));
 const form = document.getElementById("hardware");
 const fields = form.elements;
 const error = document.getElementById("error");
@@ -814,6 +1149,18 @@ function showMemory() {
   document.getElementById("vram-bar").style.setProperty("--capacity", `${validVram ? 100 * vram / scale : 0}%`);
 }
 
+function applyHardware(profile, activePreset = null) {
+  for (const [name, value] of Object.entries(profile)) {
+    fields[name].value = typeof value === "number" ? format.format(value) : value;
+    fields[name].removeAttribute("aria-invalid");
+  }
+  for (const preset of presetButtons) preset.setAttribute("aria-pressed", String(preset === activePreset));
+  syncHardware();
+  showMemory();
+  results.hidden = true;
+  error.hidden = true;
+}
+
 function configuration({ model, settings }) {
   const reasoning = model.profile.startsWith("qwen") || model.profile.startsWith("gemma");
   const samplingLabels = {
@@ -839,16 +1186,16 @@ function configuration({ model, settings }) {
   ];
 }
 
-async function copySettings(button, text) {
+async function copySettings(button, text, confirmation = "تنظیمات LM Studio کپی شد.") {
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = "کپی شد";
-    feedback.textContent = "تنظیمات LM Studio کپی شد.";
+    feedback.textContent = confirmation;
   } catch {
     const fallback = el("textarea", "copy-fallback");
     fallback.value = text;
     fallback.readOnly = true;
-    fallback.setAttribute("aria-label", "تنظیمات برای کپی دستی");
+    fallback.setAttribute("aria-label", "متن برای کپی دستی");
     button.replaceWith(fallback);
     fallback.focus();
     fallback.select();
@@ -922,6 +1269,7 @@ function modelCard(result, index) {
     command,
   ].join("\n")));
   actions.append(link("دانلود مدل", download, "download"), copyButton, link("صفحهٔ ناشر ↗", repo));
+  if (testedFiles.has(model.sha256)) actions.append(link("نمونهٔ فارسی ↓", "#persian-samples"));
   article.append(meta, name, caption, description, highlights, settingsBox, actions);
   return article;
 }
@@ -941,17 +1289,7 @@ form.addEventListener("input", event => {
   results.hidden = true;
 });
 for (const button of presetButtons) {
-  button.addEventListener("click", () => {
-    for (const [name, value] of Object.entries(presets[button.dataset.preset])) {
-      fields[name].value = typeof value === "number" ? format.format(value) : value;
-      fields[name].removeAttribute("aria-invalid");
-    }
-    for (const preset of presetButtons) preset.setAttribute("aria-pressed", String(preset === button));
-    syncHardware();
-    showMemory();
-    results.hidden = true;
-    error.hidden = true;
-  });
+  button.addEventListener("click", () => applyHardware(presets[button.dataset.preset], button));
 }
 form.addEventListener("submit", event => {
   event.preventDefault();
@@ -994,6 +1332,209 @@ date.dir = "ltr";
 document.getElementById("catalog-date").append("بررسی فایل‌ها در ", date);
 syncHardware();
 showMemory();
+
+const hardwareGuide = document.getElementById("hardware-help");
+const guideForm = document.getElementById("hardware-guide");
+const guideFields = guideForm.elements;
+const guideSteps = guideForm.querySelectorAll("[data-guide-step]");
+const guideProgress = guideForm.querySelectorAll(".guide-progress li");
+const guideHeading = document.getElementById("guide-title");
+const guideError = document.getElementById("guide-error");
+const guideNext = document.getElementById("guide-next");
+const guideBack = document.getElementById("guide-back");
+const guideVramField = document.getElementById("guide-vram-field");
+const guideTrigger = document.getElementById("guide-trigger");
+let guideStep = 0;
+let guideRam = null;
+let guideReturnFocus = guideTrigger;
+
+function syncGuide() {
+  const platform = guideFields.platform.value;
+  const mac = platform === "mac";
+  const discrete = DISCRETE.has(guideFields.guideGpu.value);
+  for (const hint of guideForm.querySelectorAll("[data-guide-platform]")) {
+    hint.hidden = hint.dataset.guidePlatform !== platform;
+  }
+  document.getElementById("guide-intel-note").hidden = !mac || guideFields.macChip.value !== "intel";
+  document.getElementById("guide-last-label").textContent = mac ? "آمادهٔ اجرا" : "گرافیک";
+  document.getElementById("guide-ram-label").textContent = mac ? "ظرفیت حافظهٔ یکپارچه" : "ظرفیت حافظهٔ سیستم";
+  document.getElementById("guide-mac-review").hidden = !mac;
+  document.getElementById("guide-mac-memory").textContent = guideRam === null ? "" : `${format.format(guideRam)} GiB`;
+  document.getElementById("guide-gpu-step").hidden = mac;
+  guideVramField.hidden = mac || !discrete;
+}
+
+function showGuideStep(step) {
+  guideStep = step;
+  guideError.hidden = true;
+  for (const [index, panel] of guideSteps.entries()) {
+    panel.hidden = index !== step;
+    if (index === step) guideProgress[index].setAttribute("aria-current", "step");
+    else guideProgress[index].removeAttribute("aria-current");
+  }
+  const mac = guideFields.platform.value === "mac";
+  guideHeading.textContent = [
+    "روی چه دستگاهی اجرا می‌کنی؟",
+    mac ? "مک چقدر حافظه دارد؟" : "عدد حافظه را پیدا کن",
+    mac ? "مشخصات مک آماده است" : "کارت گرافیک مجزا داری؟",
+  ][step];
+  guideBack.hidden = step === 0;
+  guideNext.textContent = step === 2 ? "نمایش مدل‌های مناسب ←" : "ادامه ←";
+  syncGuide();
+  guideHeading.focus();
+}
+
+function openGuide(trigger = guideTrigger) {
+  if (hardwareGuide.open) return;
+  guideReturnFocus = trigger;
+  hardwareGuide.returnValue = "";
+  hardwareGuide.showModal();
+  showGuideStep(0);
+}
+
+function invalidGuideField(input, message) {
+  input.setAttribute("aria-invalid", "true");
+  guideError.textContent = message;
+  guideError.hidden = false;
+  input.focus();
+  return null;
+}
+
+function guideCapacity(input, unit, min, max, caption) {
+  const multiplier = unit.value === "mib" ? 1024 : 1;
+  const value = parseCapacity(input.value) / multiplier;
+  if (!Number.isFinite(value) || value < min || value > max) {
+    const units = unit.options[unit.selectedIndex].text;
+    return invalidGuideField(input, `${caption} را بین ${format.format(min * multiplier)} و ${format.format(max * multiplier)} ${units} وارد کن.`);
+  }
+  return value;
+}
+
+for (const launcher of document.querySelectorAll("[data-open-guide]")) {
+  launcher.addEventListener("click", () => openGuide(launcher));
+}
+document.getElementById("guide-close").addEventListener("click", () => hardwareGuide.close());
+guideBack.addEventListener("click", () => showGuideStep(guideStep - 1));
+hardwareGuide.addEventListener("close", () => {
+  if (hardwareGuide.returnValue !== "apply") guideReturnFocus.focus();
+});
+guideForm.addEventListener("input", event => {
+  event.target.removeAttribute("aria-invalid");
+  guideError.hidden = true;
+});
+guideForm.addEventListener("change", event => {
+  if (event.target.name === "platform") {
+    for (const name of ["guideRam", "macChip", "guideGpu", "guideVram"]) {
+      guideFields[name].value = "";
+      guideFields[name].removeAttribute("aria-invalid");
+    }
+    guideFields.ramUnit.value = guideFields.platform.value === "linux" ? "mib" : "gib";
+    guideFields.guideRam.placeholder = guideFields.platform.value === "linux" ? "۱۵۸۴۰" : "۱۶";
+  }
+  if (event.target.name === "guideGpu") {
+    const linuxNvidia = guideFields.platform.value === "linux" && guideFields.guideGpu.value === "nvidia";
+    guideFields.guideVram.value = "";
+    guideFields.vramUnit.value = linuxNvidia ? "mib" : "gib";
+    guideFields.guideVram.placeholder = linuxNvidia ? "۸۱۹۲" : "۸";
+  }
+  syncGuide();
+});
+for (const button of guideForm.querySelectorAll("[data-guide-copy]")) {
+  button.addEventListener("click", () => {
+    copySettings(button, document.getElementById(button.dataset.guideCopy).textContent, "فرمان کپی شد.");
+  });
+}
+guideForm.addEventListener("submit", event => {
+  event.preventDefault();
+  guideError.hidden = true;
+  const platform = guideFields.platform.value;
+  if (guideStep === 0) {
+    if (!platform) return invalidGuideField(guideFields.platform[0], "اول بگو مدل روی چه دستگاهی اجرا می‌شود.");
+  } else if (guideStep === 1) {
+    if (platform === "mac" && guideFields.macChip.value !== "apple") {
+      const message = guideFields.macChip.value === "intel"
+        ? "برای این مسیر به مک با تراشهٔ اپل نیاز است."
+        : "از بخش اطلاعات مک، نوع تراشه را انتخاب کن.";
+      return invalidGuideField(guideFields.macChip, message);
+    }
+    guideRam = guideCapacity(guideFields.guideRam, guideFields.ramUnit, 2, 512, "حافظهٔ سیستم");
+    if (guideRam === null) return;
+  } else {
+    const accelerator = platform === "mac" ? "apple" : guideFields.guideGpu.value;
+    if (!accelerator) return invalidGuideField(guideFields.guideGpu, "نوع کارت را انتخاب کن یا با پردازنده ادامه بده.");
+    let vram = "";
+    if (DISCRETE.has(accelerator)) {
+      vram = guideCapacity(guideFields.guideVram, guideFields.vramUnit, 1, 256, "حافظهٔ گرافیکی");
+      if (vram === null) return;
+    }
+    hardwareGuide.close("apply");
+    applyHardware({ os: platform, accelerator, ram: guideRam, vram });
+    form.requestSubmit();
+    return;
+  }
+  showGuideStep(guideStep + 1);
+});
+
+function openLinkedGuide() {
+  if (window.location.hash === "#hardware-help") openGuide();
+}
+window.addEventListener("hashchange", openLinkedGuide);
+openLinkedGuide();
+
+const sampleSection = document.getElementById("persian-samples");
+const sampleChoices = document.getElementById("sample-choices");
+const samplePrompt = document.getElementById("sample-prompt");
+const sampleCards = document.getElementById("sample-cards");
+const sampleCopy = document.getElementById("sample-copy");
+const sampleModels = new Map(catalog.models.map(model => [model.sha256, model]));
+const sampleCases = persianSamples.cases.filter(example => example.answers.some(answer => sampleModels.has(answer.sha256)));
+
+function showPersianSamples(example, selectedButton) {
+  for (const button of sampleChoices.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button === selectedButton));
+  }
+  const fallback = sampleSection.querySelector(".sample-prompt-header .copy-fallback");
+  if (fallback) fallback.replaceWith(sampleCopy);
+  sampleCopy.textContent = "کپی درخواست";
+  samplePrompt.textContent = example.prompt;
+  sampleCards.replaceChildren();
+  for (const answer of example.answers) {
+    const model = sampleModels.get(answer.sha256);
+    if (!model) continue;
+    const card = el("article", "sample-card");
+    const name = el("h3", "sample-model", model.name);
+    name.dir = "ltr";
+    name.lang = "en";
+    const quant = el("span", "sample-quant", model.quant);
+    quant.dir = "ltr";
+    const response = el("blockquote", "sample-answer", answer.text);
+    response.dir = "auto";
+    card.append(name, quant, response);
+    if (answer.finish_reason === "length") card.append(el("p", "hint", "تولید با رسیدن به سقف توکن متوقف شد."));
+    sampleCards.append(card);
+  }
+}
+
+if (sampleCases.length) {
+  for (const example of sampleCases) {
+    const button = el("button", "sample-choice", example.label);
+    button.type = "button";
+    button.addEventListener("click", () => showPersianSamples(example, button));
+    sampleChoices.append(button);
+  }
+  const run = persianSamples.run;
+  const runDate = el("time", "", run.recorded_on);
+  runDate.dateTime = run.recorded_on;
+  runDate.dir = "ltr";
+  document.getElementById("sample-run").append(
+    localized("span", "", `اجرای محلی با ${run.engine} روی ${run.backend}، زمینهٔ ${format.format(run.context)} توکن`),
+    " · ", runDate
+  );
+  sampleCopy.addEventListener("click", () => copySettings(sampleCopy, samplePrompt.textContent, "درخواست فارسی کپی شد."));
+  showPersianSamples(sampleCases[0], sampleChoices.firstElementChild);
+  sampleSection.hidden = false;
+  document.getElementById("samples-link").hidden = false;
+}
 </script>
 </body>
 </html>
