@@ -1,57 +1,56 @@
-<div align="center" dir="rtl">
-
-<h1 dir="ltr">CYNET-UNCAGED</h1>
-<h3>مدل محلی برای سخت‌افزار تو</h3>
-<p><kbd dir="ltr">GGUF</kbd> &nbsp; <kbd dir="ltr">LM Studio</kbd> &nbsp; <kbd>انتخاب بر اساس حافظه</kbd></p>
-
-</div>
-
-> [!TIP]
-> <p dir="rtl" align="right"><strong><a href="https://cynetx.github.io/CYNET-UNCAGED/">⚡ باز کردن انتخاب‌گر مدل</a></strong><br>مشخصات دستگاهت را وارد کن و فایل سازگار و تنظیمات قابل کپی <span dir="ltr">LM Studio</span> را بگیر.</p>
-
 <div dir="rtl" align="right">
 
-<table dir="rtl">
-<tbody>
-<tr>
-<td width="50%" align="right" valign="top"><strong>🔵 انتخاب سریع</strong><br>مدل مناسب کامپیوتر، لپ‌تاپ یا مک را ببین.<br><a href="#انتخاب-سریع">رفتن به مدل‌ها ←</a></td>
-<td width="50%" align="right" valign="top"><strong>🟣 راهنمای اجرا</strong><br>دانلود فایل، بارگذاری و تنظیم حافظه.<br><a href="docs/run.md">باز کردن راهنما ←</a></td>
-</tr>
-<tr>
-<td align="right" valign="top"><strong>🟢 نسخهٔ آفلاین</strong><br>از دکمهٔ <span dir="ltr">Download raw file</span> استفاده کن.<br><a href="docs/index.html">دریافت فایل انتخاب‌گر ←</a></td>
-<td align="right" valign="top"><strong>🟠 منابع و آزمون</strong><br>هش فایل‌ها، منشأ مدل‌ها و روش برآورد حافظه.<br><a href="docs/verification.md">دیدن منابع و روش آزمون ←</a></td>
-</tr>
-</tbody>
-</table>
+<h2 dir="ltr" align="right">CYNET-UNCAGED</h2>
 
-## انتخاب سریع
+<p><strong>روی همین سیستم اجراش کن.</strong><br>مدل محلی <span dir="ltr">GGUF</span> را پیدا کن و تنظیمات آمادهٔ <span dir="ltr">LM Studio</span> را بگیر.</p>
 
-<table dir="rtl">
-  <thead>
-    <tr>
-      <th align="right">ردهٔ سخت‌افزار</th>
-      <th align="right">مدل‌های شروع</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="right">🟢 <strong>اقتصادی</strong><br>۴ تا ۸ گیگ رم</td>
-      <td align="right"><span dir="ltr">Qwen3.5 0.8B / 2B / 4B</span>، بسته به حافظهٔ آزاد</td>
-    </tr>
-    <tr>
-      <td align="right">🔵 <strong>متعادل</strong><br>۱۶ گیگ رم و ۶ تا ۱۲ گیگ حافظهٔ گرافیکی</td>
-      <td align="right"><span dir="ltr">Gemma 4 E4B</span>، <span dir="ltr">Qwen3.5 9B</span> یا <span dir="ltr">Gemma 4 12B</span></td>
-    </tr>
-    <tr>
-      <td align="right">🟣 <strong>حرفه‌ای</strong><br>۳۲ گیگ رم و ۱۶ تا ۲۴ گیگ حافظهٔ گرافیکی</td>
-      <td align="right"><span dir="ltr">Mistral Small 24B</span> یا <span dir="ltr">Qwen3.8 27B</span>؛ با حافظهٔ گرافیکی کمتر، اجرای ترکیبی را بررسی کن</td>
-    </tr>
-    <tr>
-      <td align="right">🟠 <strong>مک و ورک‌استیشن</strong></td>
-      <td align="right">ظرفیت حافظهٔ یکپارچه یا رم و حافظهٔ گرافیکی اختصاصی را در انتخاب‌گر وارد کن.</td>
-    </tr>
-  </tbody>
-</table>
+<p>
+  <a href="https://cynetx.github.io/CYNET-UNCAGED/"><strong>⚡ پیدا کردن مدل برای سیستم من</strong></a>
+  &nbsp;·&nbsp; <a href="#دانلود-مدل‌ها">دانلود مدل‌ها</a>
+  &nbsp;·&nbsp; <a href="docs/run.md#lm-studio">نصب و اجرا</a>
+</p>
+
+### انتخاب سریع
+
+سیستمت به کدوم نزدیک‌تره؟ همون گزینه رو باز کن.
+
+<details dir="rtl" open>
+<summary>🟢 <strong>لپ‌تاپ یا سیستم سبک</strong> &nbsp; <kbd>۴ تا ۸ گیگ رم</kbd></summary>
+
+با <span dir="ltr"><strong>Qwen3.5 2B</strong></span> شروع کن. اگر حافظه خیلی محدوده، <span dir="ltr">0.8B</span> سبک‌تره. با ۸ گیگ رم و حافظهٔ آزاد کافی، <span dir="ltr">4B</span> هم گزینهٔ بعدیه.
+
+<kbd>Context</kbd> <kbd>۲۰۴۸ توکن</kbd> برای شروع
+
+</details>
+
+<details dir="rtl">
+<summary>🔵 <strong>سیستم میان‌رده</strong> &nbsp; <kbd>۱۶ گیگ رم</kbd> <kbd>۶ تا ۱۲ گیگ حافظهٔ گرافیکی</kbd></summary>
+
+<span dir="ltr"><strong>Qwen3.5 9B</strong></span> و <span dir="ltr">Gemma 4 E4B</span> گزینه‌های شروع‌اند. با حافظهٔ گرافیکی بیشتر، <span dir="ltr">Gemma 4 12B</span> را هم در انتخاب‌گر بررسی کن.
+
+<kbd>Context</kbd> <kbd>۴۰۹۶ توکن</kbd> برای شروع
+
+</details>
+
+<details dir="rtl">
+<summary>🟣 <strong>سیستم پرقدرت</strong> &nbsp; <kbd>۳۲ گیگ رم</kbd> <kbd>۱۶ تا ۲۴ گیگ حافظهٔ گرافیکی</kbd></summary>
+
+<span dir="ltr"><strong>Mistral Small 24B</strong></span> یا <span dir="ltr"><strong>Qwen3.8 27B</strong></span> را بررسی کن. وقتی حافظهٔ کارت کم می‌آید، انتخاب‌گر می‌تواند اجرای ترکیبی پردازنده و کارت گرافیک را پیشنهاد بدهد.
+
+<kbd>Context</kbd> <kbd>۴۰۹۶ توکن</kbd> برای شروع · با حافظهٔ کافی <kbd>۸۱۹۲ توکن</kbd>
+
+</details>
+
+<details dir="rtl">
+<summary>🟠 <strong>مک با تراشهٔ اپل یا ورک‌استیشن</strong></summary>
+
+روی مک، ظرفیت کل حافظهٔ یکپارچه را وارد کن. روی ورک‌استیشن، رم و حافظهٔ اختصاصی کارت را جداگانه وارد کن تا مدل‌های سنگین‌تر هم بر اساس حافظهٔ واقعی بررسی شوند.
+
+<a href="https://cynetx.github.io/CYNET-UNCAGED/">باز کردن انتخاب‌گر ←</a>
+
+</details>
+
+### دانلود مدل‌ها
 
 <!-- catalog:start -->
 <details dir="rtl">
@@ -133,11 +132,12 @@
 </details>
 <!-- catalog:end -->
 
-## منابع پروژه
+### مدل رو گرفتی؟
 
-[کاتالوگ و هش فایل‌ها](catalog.json) · [راهنمای LM Studio](docs/run.md#lm-studio) · [راهنمای Ollama](docs/run.md#ollama) · [فرمان‌های llama.cpp](docs/run.md#llamacpp) · [بررسی خودکار کاتالوگ](https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml)
+[وارد کردن فایل در LM Studio](docs/run.md#lm-studio) · [اجرا با Ollama](docs/run.md#ollama) · [اجرا با llama.cpp](docs/run.md#llamacpp)
+
+[انتخاب‌گر آفلاین](docs/index.html) را با <span dir="ltr">Download raw file</span> ذخیره کن و در مرورگر باز کن.
+
+<sub><a href="catalog.json">کاتالوگ و هش فایل‌ها</a> · <a href="docs/verification.md">منابع و روش آزمون</a> · <a href="https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml">بررسی خودکار داده‌ها</a></sub>
 
 </div>
-
-> [!NOTE]
-> <p dir="rtl" align="right">حجم فایل از فرادادهٔ <span dir="ltr">Hugging Face</span> می‌آید. مصرف حافظه هنگام اجرا به طول زمینه، درایور و حافظهٔ آزاد دستگاه بستگی دارد.</p>
