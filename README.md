@@ -5,10 +5,10 @@
 <p><strong>روی همین سیستم اجراش کن.</strong><br>مدل محلی <span dir="ltr">GGUF</span> را پیدا کن و تنظیمات آمادهٔ <span dir="ltr">LM Studio</span> را بگیر.</p>
 
 <p dir="rtl">
-  <a href="https://cynetx.github.io/CYNET-UNCAGED/"><img alt="انتخاب مدل" height="24" src="https://img.shields.io/badge/%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%20%D9%85%D8%AF%D9%84-6D28D9?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white"></a>
-  <a href="#دانلود-مدل‌ها"><img alt="دانلود مدل‌ها" height="24" src="https://img.shields.io/badge/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%20%D9%85%D8%AF%D9%84%E2%80%8C%D9%87%D8%A7-075985?style=for-the-badge&amp;logo=huggingface&amp;logoColor=white"></a>
-  <a href="docs/run.md#lm-studio"><img alt="راهنمای نصب" height="24" src="https://img.shields.io/badge/%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%86%D8%B5%D8%A8-047857?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white"></a>
-  <a href="docs/index.html"><img alt="نسخه آفلاین" height="24" src="https://img.shields.io/badge/%D9%86%D8%B3%D8%AE%D9%87%20%D8%A2%D9%81%D9%84%D8%A7%DB%8C%D9%86-A84314?style=for-the-badge&amp;logo=html5&amp;logoColor=white"></a>
+  <a href="https://cynetx.github.io/CYNET-UNCAGED/"><img alt="انتخاب مدل" height="30" src="assets/badges/model-picker.svg"></a>
+  <a href="#دانلود-مدل‌ها"><img alt="دانلود مدل‌ها" height="30" src="assets/badges/downloads.svg"></a>
+  <a href="docs/run.md#lm-studio"><img alt="راهنمای نصب" height="30" src="assets/badges/setup.svg"></a>
+  <a href="docs/index.html"><img alt="نسخهٔ آفلاین" height="30" src="assets/badges/offline.svg"></a>
 </p>
 
 <p dir="rtl">
