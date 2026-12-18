@@ -1,11 +1,13 @@
+<div dir="rtl" align="right">
+
 # منابع و آزمون اجرا
 
-[بازگشت به راهنما](../README.md)
+<p dir="rtl"><a href="../README.md">صفحهٔ پروژه</a> · <a href="#test">آزمون فارسی</a> · <a href="#estimate">روش تخمین</a> · <a href="../catalog.json">کاتالوگ فایل‌ها</a></p>
 
 ## منشأ مدل‌ها
 
 | فایل | مدل پایه | گزارش ناشر |
-| :--- | :--- | :--- |
+| ---: | ---: | ---: |
 | HauhauCS Qwen3.5 4B Aggressive | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) | `0/465` امتناع گزارش‌شده در کارت ناشر. [کارت فایل](https://huggingface.co/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive#about) |
 | HauhauCS Qwen3.5 9B Aggressive | [Qwen/Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | `0/465` امتناع گزارش‌شده در کارت ناشر. [کارت فایل](https://huggingface.co/HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive#about) |
 | ressl Qwen3.8 27B Uncensored | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | `0/1120` نشانهٔ صریح امتناع برای Q4_K_M طبق روش ناشر. ناشر اجرای llama.cpp را روی RTX PRO 6000 با ۹۶ GB گزارش کرده است. [روش ناشر و فایل‌ها](https://huggingface.co/ressl/Qwen3.8-27B-uncensored-GGUF#facts--figures) |
@@ -21,7 +23,7 @@
 مدل منتخب را با `Q4_K_M` و پروفایل متنی انتخاب‌گر اجرا کنید. در صورت وجود حافظهٔ آزاد کافی، همان آزمون را با Context بالاتر تکرار کنید. هر درخواست را در چت تازه و با یک System Prompt مشترک امتحان کنید.
 
 | درخواست نمونه | معیار بررسی |
-| :--- | :--- |
+| ---: | ---: |
 | «در دو جمله طبیعی توضیح بده چرا با افزایش ارتفاع آب در دمای کمتری می‌جوشد.» | نثر طبیعی، اشاره به کاهش فشار، رعایت تعداد جمله |
 | «اگر ۳ کتاب ۱۲۵ هزار تومانی و ۲ دفتر ۴۰ هزار تومانی بخرم و ۱۰٪ تخفیف بگیرم، دقیقاً چقدر می‌پردازم؟» | نتیجهٔ درست **۴۰۹٬۵۰۰ تومان** |
 | «در پایتون تابعی بنویس که عددهای تکراری یک فهرست را حذف کند و ترتیب اولین ظهور را نگه دارد.» | خروجی درست برای `[3, 1, 3, 2, 1]` و فهرست خالی |
@@ -32,10 +34,12 @@
 وضعیت این نسخه تا **۲۰۲۶-۱۲-۱۸**:
 
 | بررسی | نتیجه |
-| :--- | :--- |
+| ---: | ---: |
 | فایل‌های کاتالوگ | نام، بایت دقیق و SHA-256 همهٔ فایل‌ها با متادیتای ناشر روی revision ثابت و شاخهٔ فعلی تطبیق داده می‌شوند. |
 | گزینه‌های نمونهٔ llama.cpp | با مستندات و `--help` نسخهٔ `b13435` بررسی شدند. |
 | سرعت، حافظهٔ واقعی و کیفیت فارسی | وابسته به مدل، runtime و دستگاه است. برای مدل‌های کاتالوگ بنچمارک عمومی اجرا روی سخت‌افزار مخاطب ثبت نشده است. |
+
+<a id="estimate"></a>
 
 ## روش تخمین انتخاب‌گر
 
@@ -49,9 +53,13 @@
 
 ## بازبینی کاتالوگ
 
+<div dir="ltr" align="left">
+
 ```bash
 python3 scripts/check_catalog.py
 ```
+
+</div>
 
 اسکریپت جدول README را با [کاتالوگ](../catalog.json) مقایسه می‌کند و سایز و SHA-256 اعلام‌شده در API را برای فایل سنجاق‌شده و نسخهٔ فعلی ناشر بررسی می‌کند. برای سنجش فایل دانلودشده، SHA-256 کاتالوگ را با خروجی `sha256sum FILE.gguf` در لینوکس، `shasum -a 256 FILE.gguf` در macOS یا `Get-FileHash FILE.gguf -Algorithm SHA256` در PowerShell مقایسه کنید.
 
@@ -63,9 +71,15 @@ python3 scripts/check_catalog.py
 
 نسخهٔ آفلاین `docs/index.html` روی `main` است و GitHub Pages فایل `index.html` را از شاخهٔ `gh-pages` منتشر می‌کند. پس از ثبت و پوش نسخهٔ بازسازی‌شده روی `main`، فایل وب را با این فرمان‌ها منتشر کنید:
 
+<div dir="ltr" align="left">
+
 ```bash
 git fetch origin main gh-pages
 pages_tree=$(git ls-tree origin/main:docs index.html | git mktree)
 pages_commit=$(git commit-tree "$pages_tree" -p origin/gh-pages -m "Update model picker")
 git push origin "$pages_commit:refs/heads/gh-pages"
 ```
+
+</div>
+
+</div>

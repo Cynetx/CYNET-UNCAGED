@@ -7,7 +7,7 @@ const cards = document.getElementById("cards");
 const feedback = document.getElementById("feedback");
 const format = new Intl.NumberFormat("fa-IR");
 const modeLabels = {
-  gpu: "اجرای GPU", hybrid: "اجرای ترکیبی CPU و GPU", cpu: "اجرای CPU",
+  gpu: "کارت گرافیک", hybrid: "پردازنده و کارت گرافیک", cpu: "فقط پردازنده",
   shared: "گرافیک مجتمع", unified: "حافظهٔ یکپارچه",
 };
 
@@ -24,6 +24,22 @@ function link(label, href, className = "") {
   return anchor;
 }
 
+function localized(tag, className, text) {
+  const node = el(tag, className);
+  const parts = text.split(/([A-Za-z][A-Za-z0-9.+/-]*(?: [A-Za-z][A-Za-z0-9.+/-]*)*)/);
+  for (const [index, part] of parts.entries()) {
+    if (index % 2 === 0) {
+      node.append(part);
+    } else {
+      const term = el("bdi", "", part);
+      term.dir = "ltr";
+      term.lang = "en";
+      node.append(term);
+    }
+  }
+  return node;
+}
+
 function capacity(field, label, min, max, optional = false, integer = false) {
   if (optional && !field.value.trim()) return null;
   const value = parseCapacity(field.value);
@@ -31,7 +47,7 @@ function capacity(field, label, min, max, optional = false, integer = false) {
     if (field.closest("details")) field.closest("details").open = true;
     field.setAttribute("aria-invalid", "true");
     field.focus();
-    throw new Error(`${label} را ${integer ? "به‌صورت عدد صحیح " : ""}بین ${format.format(min)} و ${format.format(max)} وارد کنید.`);
+    throw new Error(`${label} را ${integer ? "به‌صورت عدد صحیح " : ""}بین ${format.format(min)} و ${format.format(max)} وارد کن.`);
   }
   return value;
 }
@@ -46,10 +62,11 @@ function syncHardware() {
   const dedicated = DISCRETE.has(fields.accelerator.value);
   document.getElementById("vram-field").hidden = !dedicated;
   fields.vram.disabled = !dedicated;
-  document.getElementById("ram-label").textContent = mac ? "حافظهٔ یکپارچه (Unified Memory)" : "حافظهٔ سیستم (RAM)";
+  document.getElementById("ram-label").textContent = mac ? "حافظهٔ یکپارچه" : "حافظهٔ سیستم";
+  document.getElementById("ram-abbr").textContent = mac ? "Unified Memory" : "RAM";
   document.getElementById("memory-note").textContent = dedicated
-    ? "برای VRAM، حافظهٔ اختصاصی همان کارتی را وارد کنید که در LM Studio انتخاب می‌کنید."
-    : "فقط ظرفیت کل حافظهٔ سیستم را وارد کنید. ارقام فارسی و انگلیسی پذیرفته می‌شوند.";
+    ? "حافظهٔ اختصاصی همان کارتی را وارد کن که برای اجرا انتخاب کرده‌ای."
+    : "ظرفیت کل حافظهٔ سیستم را وارد کن. ارقام فارسی و انگلیسی هر دو پذیرفته می‌شوند.";
 }
 
 function configuration({ model, settings }) {
@@ -103,22 +120,32 @@ function modelCard(result, index) {
 
   const name = el("h3", "model-name", model.name);
   name.dir = "ltr";
-  const caption = el("p", "model-caption", `${model.publisher}  ·  ${model.quant}  ·  ${(model.bytes / GIB).toFixed(2)} GiB`);
+  name.lang = "en";
+  const caption = el("p", "model-caption", `${model.publisher} · ${model.quant}`);
   caption.dir = "ltr";
-  const description = el("p", "model-description", model.description);
+  caption.lang = "en";
+  const description = localized("p", "model-description", model.description);
   const highlights = el("div", "metrics");
-  for (const [label, value] of [["Context", format.format(settings.context)], ["Runtime", settings.backend]]) {
+  const metrics = [
+    ["حجم فایل", `${(model.bytes / GIB).toFixed(2)} GiB`],
+    ["طول زمینه", format.format(settings.context)],
+    ["موتور اجرا", settings.backend],
+  ];
+  for (const [label, value] of metrics) {
     const tile = el("div", "metric");
-    tile.append(el("span", "", label), el("strong", "", value));
+    const data = el("strong", "", value);
+    data.dir = "ltr";
+    tile.append(el("span", "", label), data);
     highlights.append(tile);
   }
 
   const settingsBox = el("details", "settings");
   settingsBox.open = index === 0;
-  settingsBox.append(el("summary", "", "تنظیمات LM Studio"));
+  settingsBox.append(localized("summary", "", "تنظیمات LM Studio"));
   const rows = configuration(result);
   const config = el("dl", "config");
   config.dir = "ltr";
+  config.lang = "en";
   for (const [label, value] of rows) {
     const row = el("div", "config-row");
     row.append(el("dt", "", label), el("dd", "", value));
@@ -128,12 +155,12 @@ function modelCard(result, index) {
     : settings.mode === "hybrid" ? (settings.layers / model.layers).toFixed(2)
     : settings.layers === "Max" ? "max" : null;
   const command = `lms load "MODEL_KEY" --context-length ${settings.context}${estimateParam ? ` --gpu ${estimateParam}` : ""} --estimate-only`;
-  const metadataNote = el("p", "hint", "* اگر گزینه در runtime موجود است. برای Offload ترکیبی عدد لایه‌ها تخمین شروع است.");
+  const metadataNote = el("p", "hint", "گزینه‌های ستاره‌دار به موتور اجرا بستگی دارند. تعداد لایه‌ها در اجرای ترکیبی برآورد اولیه است.");
   const commandBox = el("code", "command", command);
   commandBox.dir = "ltr";
-  settingsBox.append(config, metadataNote, el("p", "hint", "کلید مدل را از lms ls بردارید و حافظه را پیش از بارگذاری تخمین بزنید."), commandBox);
+  settingsBox.append(config, metadataNote, localized("p", "hint", "کلید مدل را از lms ls بگیر و حافظه را پیش از بارگذاری تخمین بزن."), commandBox);
   if (settings.backend === "Vulkan") {
-    settingsBox.append(el("p", "hint", "Vulkan را وقتی انتخاب کنید که LM Studio پردازندهٔ گرافیکی را شناسایی کند. در غیر این صورت CPU را در فرم انتخاب کنید."));
+    settingsBox.append(localized("p", "hint", "اگر LM Studio کارت را با Vulkan شناسایی کرد، همین موتور را انتخاب کن. در غیر این صورت حالت پردازنده را امتحان کن."));
   }
 
   const actions = el("div", "card-actions");
@@ -148,7 +175,7 @@ function modelCard(result, index) {
     "",
     command,
   ].join("\n")));
-  actions.append(link("دانلود GGUF", download, "download"), link("منبع مدل", repo), copyButton);
+  actions.append(link("دانلود مدل", download, "download"), copyButton, link("صفحهٔ ناشر ↗", repo));
   article.append(meta, name, caption, description, highlights, settingsBox, actions);
   return article;
 }
@@ -170,8 +197,8 @@ form.addEventListener("submit", event => {
   try {
     system = {
       accelerator: fields.accelerator.value,
-      ram: capacity(fields.ram, "RAM", 2, 512),
-      vram: fields.vram.disabled ? 0 : capacity(fields.vram, "VRAM", 1, 256),
+      ram: capacity(fields.ram, "حافظهٔ سیستم", 2, 512),
+      vram: fields.vram.disabled ? 0 : capacity(fields.vram, "حافظهٔ گرافیکی", 1, 256),
       disk: capacity(fields.disk, "فضای آزاد دیسک", 0, 8192, true),
       cores: capacity(fields.cores, "تعداد هسته‌های فیزیکی", 1, 256, true, true),
       context: Number(fields.context.value),
@@ -188,16 +215,16 @@ form.addEventListener("submit", event => {
   document.getElementById("result-count").textContent = `${format.format(matches.results.length)} مدل`;
   const notes = [];
   if (!matches.results.length) notes.push("مدلی با این بودجهٔ حافظه و دیسک پیدا نشد.");
-  if (reduced) notes.push(`برای ${format.format(reduced)} مدل، Context قابل شروع کمتر از مقدار درخواستی است.`);
+  if (reduced) notes.push(`برای ${format.format(reduced)} مدل، طول زمینهٔ قابل اجرا کمتر از مقدار درخواستی است.`);
   if (matches.diskExcluded) notes.push(`${format.format(matches.diskExcluded)} مدل به دلیل فضای دیسک کنار گذاشته شد.`);
-  if (notes.length === 0) notes.push("تنظیمات براساس حافظهٔ واردشده تخمین زده شده‌اند. قبل از بارگذاری از برآورد LM Studio استفاده کنید.");
-  document.getElementById("summary").textContent = notes.join(" ");
+  if (notes.length === 0) notes.push("پیش از بارگذاری، مصرف حافظه را با فرمان برآورد LM Studio بررسی کن.");
+  document.getElementById("summary").replaceChildren(...localized("span", "", notes.join(" ")).childNodes);
   cards.replaceChildren(...matches.results.map(modelCard));
   results.hidden = false;
   document.getElementById("result-heading").focus();
 });
 
-document.getElementById("catalog-count").textContent = `${format.format(catalog.models.length)} مدل GGUF`;
+document.getElementById("catalog-count").textContent = `${format.format(catalog.models.length)} مدل`;
 const date = el("bdi", "", catalog.verified_on);
 date.dir = "ltr";
 document.getElementById("catalog-date").append("بررسی فایل‌ها در ", date);

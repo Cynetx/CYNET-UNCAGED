@@ -9,6 +9,7 @@ on:
       - scripts/check_catalog.py
       - scripts/build_picker.py
       - picker/**
+      - assets/**
       - docs/index.html
       - .github/workflows/catalog.yml
   workflow_dispatch:

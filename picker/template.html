@@ -11,16 +11,19 @@
 <body>
   <header class="topbar">
     <div class="shell bar-content">
-      <a href="https://github.com/Cynetx/CYNET-UNCAGED" class="brand" dir="ltr"><i aria-hidden="true"></i> CYNET−UNCAGED</a>
-      <nav aria-label="راهنما"><a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/run.md#lm-studio">راهنمای LM Studio</a></nav>
+      <a href="https://github.com/Cynetx/CYNET-UNCAGED" class="brand" dir="ltr" lang="en"><i aria-hidden="true"></i> CYNET-UNCAGED</a>
+      <nav aria-label="راهنما"><a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/run.md#lm-studio">راهنمای اجرا <span aria-hidden="true">↗</span></a></nav>
     </div>
   </header>
 
   <main class="shell">
-    <div class="hero">
-      <h1>مدل مناسب <span>سیستم شما</span></h1>
-      <p>مشخصات سخت‌افزار را وارد کنید تا فایل‌های سازگار و تنظیمات شروع LM Studio را ببینید.</p>
-    </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">مدل محلی،<br><span>مناسب سیستم تو</span></h1>
+        <p>مشخصات دستگاهت را وارد کن و مدل مناسب، فایل <bdi dir="ltr" lang="en">GGUF</bdi> و تنظیمات آمادهٔ <bdi dir="ltr" lang="en">LM Studio</bdi> را یک‌جا ببین.</p>
+      </div>
+      <div class="hero-art"><img src="/* COVER */" alt="" width="1280" height="550" fetchpriority="high"></div>
+    </section>
 
     <form id="hardware" class="panel" novalidate>
       <div class="panel-heading">
@@ -29,29 +32,29 @@
       </div>
       <div class="fields">
         <label>سیستم‌عامل
-          <select name="os">
+          <select name="os" lang="en">
             <option value="windows">Windows</option>
             <option value="linux">Linux</option>
-            <option value="mac">macOS · Apple Silicon</option>
+            <option value="mac">&#x2066;macOS · Apple Silicon&#x2069;</option>
           </select>
         </label>
         <label>نوع پردازش
           <select name="accelerator">
-            <option value="cpu">فقط CPU</option>
-            <option value="nvidia">NVIDIA · کارت مجزا</option>
-            <option value="amd">AMD · کارت مجزا</option>
-            <option value="intel">Intel Arc · کارت مجزا</option>
+            <option value="cpu">فقط پردازنده</option>
+            <option value="nvidia">کارت مجزا — &#x2066;NVIDIA&#x2069;</option>
+            <option value="amd">کارت مجزا — &#x2066;AMD&#x2069;</option>
+            <option value="intel">کارت مجزا — &#x2066;Intel Arc&#x2069;</option>
             <option value="shared">گرافیک مجتمع · حافظهٔ اشتراکی</option>
-            <option value="apple" hidden>Apple Silicon · حافظهٔ یکپارچه</option>
+            <option value="apple" hidden>حافظهٔ یکپارچه — &#x2066;Apple Silicon&#x2069;</option>
           </select>
         </label>
-        <label><span id="ram-label">حافظهٔ سیستم (RAM)</span>
-          <span class="unit-field"><input name="ram" inputmode="decimal" value="۱۶" required dir="ltr" aria-labelledby="ram-label" aria-describedby="memory-note"><span dir="ltr">GiB</span></span>
+        <label><span id="ram-label">حافظهٔ سیستم</span> <bdi id="ram-abbr" class="label-term" dir="ltr" lang="en">RAM</bdi>
+          <span class="unit-field" dir="ltr"><input name="ram" inputmode="decimal" value="۱۶" required dir="ltr" aria-labelledby="ram-label ram-abbr" aria-describedby="memory-note"><span lang="en">GiB</span></span>
         </label>
-        <label id="vram-field" hidden>حافظهٔ اختصاصی GPU (VRAM)
-          <span class="unit-field"><input name="vram" inputmode="decimal" placeholder="۸" dir="ltr"><span dir="ltr">GiB</span></span>
+        <label id="vram-field" hidden>حافظهٔ گرافیکی <bdi class="label-term" dir="ltr" lang="en">VRAM</bdi>
+          <span class="unit-field" dir="ltr"><input name="vram" inputmode="decimal" placeholder="۸" dir="ltr"><span lang="en">GiB</span></span>
         </label>
-        <label>Context مدنظر
+        <label>طول زمینه <bdi class="label-term" dir="ltr" lang="en">Context</bdi>
           <select name="context">
             <option value="2048">۲٬۰۴۸ توکن</option>
             <option value="4096" selected>۴٬۰۹۶ توکن</option>
@@ -63,20 +66,20 @@
         <label>اولویت
           <select name="priority">
             <option value="balanced">تعادل حافظه و اندازهٔ مدل</option>
-            <option value="speed">اول مدل‌های سبک‌تر در هر حالت اجرا</option>
-            <option value="capacity">اول مدل‌های بزرگ‌تر از نظر حجم فایل</option>
+            <option value="speed">مدل سبک‌تر در هر حالت اجرا</option>
+            <option value="capacity">مدل بزرگ‌تر بر اساس حجم فایل</option>
           </select>
         </label>
       </div>
       <p id="memory-note" class="hint">اعداد حافظه را از مشخصات دستگاه وارد کنید. ارقام فارسی و انگلیسی پذیرفته می‌شوند.</p>
       <details class="advanced">
-        <summary>فضای دیسک و هسته‌های CPU</summary>
+        <summary>فضای دیسک و هسته‌های پردازنده</summary>
         <div class="fields">
           <label>فضای آزاد دیسک <small>اختیاری</small>
-            <span class="unit-field"><input name="disk" inputmode="decimal" placeholder="۵۰" dir="ltr"><span dir="ltr">GiB</span></span>
+            <span class="unit-field" dir="ltr"><input name="disk" inputmode="decimal" placeholder="۵۰" dir="ltr"><span lang="en">GiB</span></span>
           </label>
-          <label>هسته‌های فیزیکی CPU <small>اختیاری</small>
-            <input name="cores" inputmode="numeric" placeholder="خودکار" dir="ltr">
+          <label>هسته‌های فیزیکی پردازنده <small>اختیاری</small>
+            <input name="cores" inputmode="numeric" placeholder="خودکار" dir="auto">
           </label>
         </div>
       </details>
@@ -96,15 +99,16 @@
       <div id="cards" class="cards"></div>
     </section>
     <p id="feedback" class="sr-only" role="status"></p>
-    <noscript><p class="notice">برای انتخاب‌گر JavaScript را فعال کنید یا <a href="https://github.com/Cynetx/CYNET-UNCAGED#readme">جدول مدل‌ها</a> را ببینید.</p></noscript>
+    <noscript><p class="notice">برای انتخاب‌گر <bdi dir="ltr" lang="en">JavaScript</bdi> را فعال کن یا <a href="https://github.com/Cynetx/CYNET-UNCAGED#readme">جدول مدل‌ها</a> را ببین.</p></noscript>
 
     <details class="method">
       <summary>این پیشنهادها چگونه محاسبه می‌شوند؟</summary>
-      <p>حجم فایل ثابت است. مصرف RAM و VRAM با Context، درایور و runtime تغییر می‌کند. تخمین برای چت متنی، یک درخواست هم‌زمان و مقداری فضای آزاد برای سیستم است. پیش از افزایش Context یا Offload، تخمین بارگذاری LM Studio را بررسی کنید.</p>
+      <p>حجم فایل ثابت است. مصرف حافظه به طول زمینه، درایور و موتور اجرا بستگی دارد. این برآورد برای یک گفت‌وگوی متنی است و بخشی از حافظه را برای سیستم کنار می‌گذارد. پیش از افزایش طول زمینه یا انتقال لایه‌ها به کارت گرافیک، برآورد حافظه را در <bdi dir="ltr" lang="en">LM Studio</bdi> ببین.</p>
       <p><a href="https://lmstudio.ai/docs/app/system-requirements">پیش‌نیازهای LM Studio</a> <span aria-hidden="true"> · </span> <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/verification.md">منابع و روش محاسبه</a></p>
     </details>
   </main>
-  <footer class="shell footer"><span id="catalog-date"></span><a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/catalog.json">کاتالوگ و SHA-256</a></footer>
+  <footer class="shell footer"><span id="catalog-date"></span><a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/catalog.json">کاتالوگ و هش فایل‌ها</a></footer>
+  <script type="text/plain" id="font-license">/* FONT LICENSE */</script>
   <script id="catalog" type="application/json">/* CATALOG */</script>
   <script type="module">/* SCRIPT */</script>
 </body>

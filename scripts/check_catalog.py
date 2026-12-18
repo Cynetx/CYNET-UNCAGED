@@ -2,6 +2,7 @@
 """Check the README table and exact GGUF metadata on Hugging Face."""
 
 import argparse
+from html import escape
 import json
 from pathlib import Path
 import sys
@@ -34,20 +35,31 @@ def get_file(repo, filename, revision=None):
 
 def render_table(catalog):
     lines = [
-        f'آخرین بررسی متادیتای فایل‌ها در Hugging Face **{catalog["verified_on"]}**.',
+        '<details dir="rtl">',
+        '<summary><strong>فهرست کامل مدل‌ها و لینک دانلود</strong></summary>',
         "",
-        "| رده | مدل و ناشر | حجم فایل Q4_K_M | سخت‌افزار پیشنهادی | فایل دقیق |",
-        "| :--- | :--- | ---: | :--- | :--- |",
+        f'<p>آخرین بررسی فایل‌ها <span dir="ltr">{escape(catalog["verified_on"])}</span></p>',
+        '<table dir="rtl">',
+        '<thead><tr><th align="right">مدل</th><th align="right">حجم فایل</th>'
+        '<th align="right">سیستم پیشنهادی</th><th align="right">دانلود</th></tr></thead>',
+        "<tbody>",
     ]
     for model in catalog["models"]:
         repo_url = f'{HUB}/{quote(model["repo"], safe="/")}'
         file_path = f'{model["revision"]}/{quote(model["file"], safe="")}'
         size = model["bytes"]
-        lines.append(
-            f'| {model["tier"]} | [{model["name"]} · {model["publisher"]}]({repo_url}) | '
-            f'{size / 10**9:.2f} GB / {size / 2**30:.2f} GiB | {model["hardware"]} | '
-            f'[فایل]({repo_url}/blob/{file_path}) · [دانلود]({repo_url}/resolve/{file_path}?download=true) |'
-        )
+        lines.extend([
+            "<tr>",
+            f'<td align="right"><a href="{repo_url}"><strong dir="ltr">{escape(model["name"])}</strong></a>'
+            f'<br><sub dir="ltr">{escape(model["publisher"])}</sub></td>',
+            f'<td align="right"><span dir="ltr">{size / 10**9:.2f} GB</span>'
+            f'<br><sub dir="ltr">{size / 2**30:.2f} GiB</sub></td>',
+            f'<td align="right">{escape(model["hardware"])}</td>',
+            f'<td align="right"><a dir="ltr" href="{repo_url}/resolve/{file_path}?download=true">'
+            f'{escape(model["quant"])}</a><br><sub><a href="{repo_url}/blob/{file_path}">جزئیات فایل</a></sub></td>',
+            "</tr>",
+        ])
+    lines.extend(["</tbody>", "</table>", "", "</details>"])
     return "\n".join(lines)
 
 
