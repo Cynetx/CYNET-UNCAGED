@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="انتخاب مدل GGUF و تنظیمات LM Studio بر اساس RAM، VRAM و سخت‌افزار شما">
+  <title>انتخاب مدل محلی | CYNET-UNCAGED</title>
+  <style>:root {
+  color-scheme: dark;
+  --bg: #111516;
+  --panel: #191f1e;
+  --line: #353e3b;
+  --soft: #abb9b2;
+  --text: #f0f5ee;
+  --accent: #c5fa87;
+  --deep: #172312;
+  font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+  font-size: 15px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.75; }
+a { color: var(--accent); text-underline-offset: .27em; }
+button, input, select, textarea { font: inherit; }
+button, summary, select { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible,
+textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shell { width: min(100% - 44px, 1080px); margin-inline: auto; }
+.topbar { border-bottom: 1px solid var(--line); background: #141918; }
+.bar-content, .panel-heading, .section-heading, .form-footer, .footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.bar-content { min-height: 66px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font: 700 .94rem monospace; letter-spacing: .045em; text-decoration: none; }
+.brand i { display: block; width: 13px; height: 13px; transform: rotate(45deg); border-radius: 3px; border: 3px solid var(--accent); }
+nav a { color: var(--soft); font-size: .88rem; }
+.hero { padding-block: 54px 31px; }
+h1, h2, h3, p { margin: 0; }
+h1 { max-width: 18em; font-size: clamp(2rem, 5.5vw, 4rem); line-height: 1.3; letter-spacing: -.065em; }
+h1 span { color: var(--accent); }
+.hero p { color: var(--soft); margin-block-start: 15px; max-width: 50em; }
+.panel { border: 1px solid var(--line); border-radius: 19px; background: var(--panel); padding: clamp(17px, 4vw, 32px); }
+h2 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+.count { background: #253127; color: var(--accent); border: 1px solid #3e513b; border-radius: 99px; padding: 3px 11px; font-size: .78rem; white-space: nowrap; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; margin-block: 19px 8px; }
+label { display: block; min-width: 0; font-size: .88rem; font-weight: 700; }
+label small { color: var(--soft); font-size: .73rem; font-weight: 400; }
+input, select, textarea { border: 1px solid var(--line); border-radius: 9px; min-height: 44px; width: 100%; padding: 8px 12px; color: var(--text); background: #111715; margin-block-start: 5px; }
+select { padding-inline-end: 0; text-overflow: ellipsis; }
+select:disabled { opacity: .8; cursor: default; }
+input[aria-invalid="true"] { border-color: #ffa7a3; }
+.unit-field { display: block; position: relative; }
+.unit-field input { padding-inline-end: 55px; }
+.unit-field > span { position: absolute; right: 13px; top: 15px; color: var(--soft); font: .82rem/1.5 monospace; pointer-events: none; }
+.hint, .form-footer p { color: var(--soft); font-size: .84rem; }
+.advanced { margin-block-start: 13px; }
+summary { color: var(--text); font-size: .9rem; }
+.advanced .fields { max-width: 680px; margin-block-start: 12px; }
+.form-footer { flex-wrap: wrap; margin-block-start: 19px; }
+button, .download { border-radius: 9px; border: 1px solid transparent; padding: 8px 15px; background: var(--accent); color: var(--deep); font-weight: 700; text-decoration: none; }
+button[type="submit"] { min-height: 45px; min-width: 160px; }
+button[type="submit"] span { padding-inline-start: 14px; }
+button:hover, .download:hover { filter: brightness(1.09); }
+.copy { background: transparent; border-color: var(--line); color: var(--text); }
+.copy-fallback { min-height: 120px; direction: ltr; }
+.error { color: #ffa7a3; padding-block-start: 12px; }
+.results { margin-block: 33px; }
+#result-heading:focus { outline: none; }
+.section-heading { margin-block-end: 5px; }
+.cards { display: grid; gap: 14px; margin-block-start: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.card { padding: 18px; border-radius: 15px; background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.card.featured { grid-column: 1 / -1; border-color: #739453; }
+.card-meta, .card-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.mode, .first { background: #27342e; color: #dbebe1; border-radius: 6px; padding: 2px 8px; font-size: .74rem; }
+.first { background: var(--accent); color: var(--deep); font-weight: 700; }
+.model-name { font: 700 clamp(1.16rem, 3vw, 1.58rem)/1.4 Tahoma, Arial, sans-serif; text-align: start; margin-block-start: 11px; overflow-wrap: anywhere; }
+.model-caption { font: .81rem/1.75 monospace; color: var(--soft); text-align: start; margin-block-start: 3px; }
+.model-description { margin-block: 11px; font-size: .87rem; }
+.metrics { display: flex; gap: 8px; flex-wrap: wrap; }
+.metric { border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; direction: ltr; display: flex; align-items: center; gap: 8px; font-family: monospace; }
+.metric span { color: var(--soft); }
+.settings { margin-block: 13px; border-block: 1px solid var(--line); padding-block: 8px; }
+.config { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 4px 10px; margin-block: 10px; }
+.config-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #101614; border-radius: 6px; padding: 5px 8px; font: .78rem/1.5 monospace; }
+.config-row dd { margin: 0; text-align: right; color: var(--accent); }
+.command { display: block; color: var(--soft); background: #101614; padding: 7px 9px; border-radius: 6px; margin-block: 5px; overflow-wrap: anywhere; }
+.card-actions { font-size: .84rem; }
+.method { margin-block: 27px 15px; }
+.method p { margin-block-start: 7px; max-width: 65em; font-size: .86rem; color: var(--soft); }
+.footer { flex-wrap: wrap; color: var(--soft); border-block-start: 1px solid var(--line); padding-block: 16px 26px; font-size: .8rem; }
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 760px) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding-block-start: 36px; }
+}
+@media (max-width: 530px) {
+  .shell { width: calc(100% - 28px); }
+  .cards, .fields { grid-template-columns: 1fr; }
+  .brand { font-size: .82rem; }
+  .bar-content { gap: 8px; }
+  .form-footer button { width: 100%; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell bar-content">
+      <a href="https://github.com/Cynetx/CYNET-UNCAGED" class="brand" dir="ltr"><i aria-hidden="true"></i> CYNET−UNCAGED</a>
+      <nav aria-label="راهنما"><a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/run.md#lm-studio">راهنمای LM Studio</a></nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="hero">
+      <h1>مدل مناسب <span>سیستم شما</span></h1>
+      <p>مشخصات سخت‌افزار را وارد کنید تا فایل‌های سازگار و تنظیمات شروع LM Studio را ببینید.</p>
+    </div>
+
+    <form id="hardware" class="panel" novalidate>
+      <div class="panel-heading">
+        <h2>مشخصات سیستم</h2>
+        <span id="catalog-count" class="count"></span>
+      </div>
+      <div class="fields">
+        <label>سیستم‌عامل
+          <select name="os">
+            <option value="windows">Windows</option>
+            <option value="linux">Linux</option>
+            <option value="mac">macOS · Apple Silicon</option>
+          </select>
+        </label>
+        <label>نوع پردازش
+          <select name="accelerator">
+            <option value="cpu">فقط CPU</option>
+            <option value="nvidia">NVIDIA · کارت مجزا</option>
+            <option value="amd">AMD · کارت مجزا</option>
+            <option value="intel">Intel Arc · کارت مجزا</option>
+            <option value="shared">گرافیک مجتمع · حافظهٔ اشتراکی</option>
+            <option value="apple" hidden>Apple Silicon · حافظهٔ یکپارچه</option>
+          </select>
+        </label>
+        <label><span id="ram-label">حافظهٔ سیستم (RAM)</span>
+          <span class="unit-field"><input name="ram" inputmode="decimal" value="۱۶" required dir="ltr" aria-labelledby="ram-label" aria-describedby="memory-note"><span dir="ltr">GiB</span></span>
+        </label>
+        <label id="vram-field" hidden>حافظهٔ اختصاصی GPU (VRAM)
+          <span class="unit-field"><input name="vram" inputmode="decimal" placeholder="۸" dir="ltr"><span dir="ltr">GiB</span></span>
+        </label>
+        <label>Context مدنظر
+          <select name="context">
+            <option value="2048">۲٬۰۴۸ توکن</option>
+            <option value="4096" selected>۴٬۰۹۶ توکن</option>
+            <option value="8192">۸٬۱۹۲ توکن</option>
+            <option value="16384">۱۶٬۳۸۴ توکن</option>
+            <option value="32768">۳۲٬۷۶۸ توکن</option>
+          </select>
+        </label>
+        <label>اولویت
+          <select name="priority">
+            <option value="balanced">تعادل حافظه و اندازهٔ مدل</option>
+            <option value="speed">اول مدل‌های سبک‌تر در هر حالت اجرا</option>
+            <option value="capacity">اول مدل‌های بزرگ‌تر از نظر حجم فایل</option>
+          </select>
+        </label>
+      </div>
+      <p id="memory-note" class="hint">اعداد حافظه را از مشخصات دستگاه وارد کنید. ارقام فارسی و انگلیسی پذیرفته می‌شوند.</p>
+      <details class="advanced">
+        <summary>فضای دیسک و هسته‌های CPU</summary>
+        <div class="fields">
+          <label>فضای آزاد دیسک <small>اختیاری</small>
+            <span class="unit-field"><input name="disk" inputmode="decimal" placeholder="۵۰" dir="ltr"><span dir="ltr">GiB</span></span>
+          </label>
+          <label>هسته‌های فیزیکی CPU <small>اختیاری</small>
+            <input name="cores" inputmode="numeric" placeholder="خودکار" dir="ltr">
+          </label>
+        </div>
+      </details>
+      <p class="error" id="error" role="alert" hidden></p>
+      <div class="form-footer">
+        <button type="submit">نمایش مدل‌ها <span aria-hidden="true">←</span></button>
+        <p>محاسبه در همین مرورگر انجام می‌شود.</p>
+      </div>
+    </form>
+
+    <section id="results" aria-labelledby="result-heading" class="results" hidden>
+      <div class="section-heading">
+        <h2 id="result-heading" tabindex="-1">مدل‌های پیشنهادی</h2>
+        <span class="count" id="result-count"></span>
+      </div>
+      <p id="summary" class="hint" role="status"></p>
+      <div id="cards" class="cards"></div>
+    </section>
+    <p id="feedback" class="sr-only" role="status"></p>
+    <noscript><p class="notice">برای انتخاب‌گر JavaScript را فعال کنید یا <a href="https://github.com/Cynetx/CYNET-UNCAGED#readme">جدول مدل‌ها</a> را ببینید.</p></noscript>
+
+    <details class="method">
+      <summary>این پیشنهادها چگونه محاسبه می‌شوند؟</summary>
+      <p>حجم فایل ثابت است. مصرف RAM و VRAM با Context، درایور و runtime تغییر می‌کند. تخمین برای چت متنی، یک درخواست هم‌زمان و مقداری فضای آزاد برای سیستم است. پیش از افزایش Context یا Offload، تخمین بارگذاری LM Studio را بررسی کنید.</p>
+      <p><a href="https://lmstudio.ai/docs/app/system-requirements">پیش‌نیازهای LM Studio</a> <span aria-hidden="true"> · </span> <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/verification.md">منابع و روش محاسبه</a></p>
+    </details>
+  </main>
+  <footer class="shell footer"><span id="catalog-date"></span><a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/catalog.json">کاتالوگ و SHA-256</a></footer>
+  <script id="catalog" type="application/json">{
+  "verified_on": "2026-12-18",
+  "models": [
+    {
+      "name": "Qwen3.5 0.8B",
+      "repo": "Peymandc/Qwen3.5-0.8B-Heretic-Uncensored-GGUF",
+      "profile": "qwen35",
+      "tier": "خیلی سبک",
+      "publisher": "Peymandc · Heretic",
+      "hardware": "۴ تا ۸ گیگ RAM",
+      "description": "مدل جمع‌وجور برای آزمایش و گفت‌وگوی کوتاه.",
+      "kv_gib_per_1k": 0.06,
+      "file": "Qwen3.5-0.8B-Heretic.Q4_K_M.gguf",
+      "revision": "1c5d1116ddbaef84e997dfb00e63732289d302ad",
+      "bytes": 534701920,
+      "sha256": "dae6c8dbe30c8af08edd44ad756aaf6734dae53356fef0237f24e9d48d3f5bb6",
+      "layers": 24,
+      "quant": "Q4_K_M"
+    },
+    {
+      "name": "Qwen3.5 2B",
+      "repo": "HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive",
+      "profile": "qwen35",
+      "tier": "خیلی سبک",
+      "publisher": "HauhauCS · Aggressive",
+      "hardware": "۴ تا ۸ گیگ RAM",
+      "description": "برای سیستم کم‌حافظه و پاسخ کوتاه فارسی.",
+      "kv_gib_per_1k": 0.07,
+      "file": "Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "revision": "2bcf35c1ebf62c837c12c1aa90b578ff4717e831",
+      "bytes": 1270808032,
+      "sha256": "be3ccca13a9d1bc8b67165ea80bd103cd6151a37ad131183cc7ca388f78d9517",
+      "layers": 24,
+      "quant": "Q4_K_M"
+    },
+    {
+      "name": "Llama 3.2 3B",
+      "repo": "second-state/Llama-3.2-3B-Instruct-Uncensored-GGUF",
+      "profile": "llama",
+      "tier": "اقتصادی",
+      "publisher": "Second State · Uncensored",
+      "hardware": "۸ گیگ RAM یا GPU چهارگیگ",
+      "description": "گزینهٔ سبک برای انگلیسی. کیفیت فارسی را روی کار خودتان بررسی کنید.",
+      "kv_gib_per_1k": 0.12,
+      "file": "Llama-3.2-3B-Instruct-Uncensored-Q4_K_M.gguf",
+      "revision": "45d9a3ff10d1304bed71fbdca100e34e03b11b78",
+      "bytes": 2241003648,
+      "sha256": "29036facdcef2e1dd6857c21e9393d3ed6d912a66eecec1056d085ab435f9f4f",
+      "layers": 28,
+      "quant": "Q4_K_M"
+    },
+    {
+      "tier": "اقتصادی",
+      "name": "Qwen3.5 4B",
+      "publisher": "HauhauCS · Aggressive",
+      "repo": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+      "revision": "c09cdbcdb1fefad6d335809d445621b5f5ba0c6e",
+      "file": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "bytes": 2707513696,
+      "sha256": "79e28ecacf84e75b6056cf4059636d435aa9eb67795780f7b7dbc7d32a962741",
+      "hardware": "۸ تا ۱۶ گیگ RAM، CPU یا GPU چهارگیگ",
+      "profile": "qwen35",
+      "description": "Qwen سبک برای چت فارسی روزمره و سخت‌افزار اقتصادی.",
+      "kv_gib_per_1k": 0.08,
+      "layers": 32,
+      "quant": "Q4_K_M"
+    },
+    {
+      "name": "Gemma 4 E4B",
+      "repo": "HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive",
+      "profile": "gemma-e4b",
+      "tier": "متوسط",
+      "publisher": "HauhauCS · Aggressive",
+      "hardware": "۱۶ گیگ RAM، GPU هشت‌گیگ",
+      "description": "نسخهٔ E4B از خانوادهٔ Gemma با نمونه‌گیری مخصوص خود.",
+      "kv_gib_per_1k": 0.15,
+      "file": "Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "revision": "45b6a334b4bcd1d7f37179df58b3b1d66a184e5d",
+      "bytes": 5335285728,
+      "sha256": "d0027dd3a9128d9323e9f282c8bf010a8526c46477584535991dc1a869b56e96",
+      "layers": 42,
+      "quant": "Q4_K_M"
+    },
+    {
+      "tier": "متوسط",
+      "name": "Qwen3.5 9B",
+      "publisher": "HauhauCS · Aggressive",
+      "repo": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+      "revision": "0a41c68809d375475f954be12ba7c40efa56c2a9",
+      "file": "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "bytes": 5627044224,
+      "sha256": "2ca636d9e81d3d23ca9b60c234fe185d30ec082eeba69ce770fdb0c76559a4f5",
+      "hardware": "۱۶ گیگ RAM، GPU شش تا هشت گیگ یا CPU",
+      "profile": "qwen35",
+      "description": "انتخاب متعادل برای متن فارسی، کار روزمره و کدنویسی سبک.",
+      "kv_gib_per_1k": 0.09,
+      "layers": 32,
+      "quant": "Q4_K_M"
+    },
+    {
+      "name": "Gemma 4 12B",
+      "repo": "HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced",
+      "profile": "gemma-12b",
+      "tier": "متوسط",
+      "publisher": "HauhauCS · Balanced",
+      "hardware": "۱۶ گیگ RAM، GPU ده تا دوازده‌گیگ",
+      "description": "Gemma فشرده‌شده با QAT برای چت و تولید متن.",
+      "kv_gib_per_1k": 0.24,
+      "file": "Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+      "revision": "ae8045ac2bd216293ca49a3065da2c942dde4b68",
+      "bytes": 7381381760,
+      "sha256": "59656d7494d6376ca97e9e20b64ea2e16cd97f12ec6d47bfccba91cb785b5134",
+      "layers": 48,
+      "quant": "Q4_K_M"
+    },
+    {
+      "name": "Mistral Small 3.2 24B",
+      "repo": "mradermacher/Huihui-Mistral-Small-3.2-24B-Instruct-2506-abliterated-llamacppfixed-GGUF",
+      "profile": "mistral",
+      "tier": "حرفه‌ای",
+      "publisher": "Huihui / mradermacher",
+      "hardware": "۳۲ گیگ RAM، ترجیحاً GPU بیست گیگ یا بیشتر",
+      "description": "جایگزین خانوادهٔ Qwen برای اجرای مدل متراکم.",
+      "kv_gib_per_1k": 0.19,
+      "file": "Huihui-Mistral-Small-3.2-24B-Instruct-2506-abliterated-llamacppfixed.Q4_K_M.gguf",
+      "revision": "4737318711c389a453d274fea0ee9b2bd009b573",
+      "bytes": 14333923648,
+      "sha256": "73829e3062dda23cfdb12f12013dabb52907cd3e35167af28d2a63d3940f38ad",
+      "layers": 40,
+      "quant": "Q4_K_M"
+    },
+    {
+      "tier": "حرفه‌ای",
+      "name": "Qwen3.8 27B",
+      "publisher": "ressl · Uncensored",
+      "repo": "ressl/Qwen3.8-27B-uncensored-GGUF",
+      "revision": "50866b356d89d7e6de7120328d91cfda8df9d770",
+      "file": "Qwen3.8-27B-uncensored-Q4_K_M.gguf",
+      "bytes": 16810714496,
+      "sha256": "3b5a605b61814f2387ef85029b7d8d85953978dac003ba51f4c84d8683f509a9",
+      "hardware": "۳۲ گیگ RAM، ترجیحاً GPU بیست‌وچهار گیگ",
+      "profile": "qwen38",
+      "description": "مدل متراکم Qwen برای سیستم‌هایی با حافظهٔ بیشتر.",
+      "kv_gib_per_1k": 0.12,
+      "layers": 65,
+      "quant": "Q4_K_M"
+    },
+    {
+      "name": "Qwen3.6 35B-A3B",
+      "repo": "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive",
+      "profile": "qwen36",
+      "tier": "حرفه‌ای",
+      "publisher": "HauhauCS · Aggressive",
+      "hardware": "۳۲ تا ۴۸ گیگ RAM، GPU بیست‌وچهارگیگ یا بالاتر",
+      "description": "MoE با حدود سه میلیارد پارامتر فعال. همهٔ وزن‌ها باید در حافظه جا بگیرند.",
+      "kv_gib_per_1k": 0.12,
+      "file": "Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "revision": "f12a584fecbeb5f20001130d8ecd66c9327ae685",
+      "bytes": 21166758016,
+      "sha256": "bbef58c37ce88820be9d98b6437f1cf4bac890c947bd55fc7b68e22098574231",
+      "layers": 40,
+      "quant": "Q4_K_M"
+    },
+    {
+      "name": "Qwen3.5 122B-A10B",
+      "repo": "HauhauCS/Qwen3.5-122B-A10B-Uncensored-HauhauCS-Aggressive",
+      "profile": "qwen35",
+      "tier": "ورک‌استیشن",
+      "publisher": "HauhauCS · Aggressive",
+      "hardware": "۹۶ تا ۱۲۸ گیگ حافظه، یا RAM و VRAM کافی برای اجرای ترکیبی",
+      "description": "MoE حجیم برای سیستم‌های پرحافظه. بارگذاری کامل روی GPU به VRAM بیشتری از ۷۰ GiB نیاز دارد.",
+      "kv_gib_per_1k": 0.16,
+      "file": "Qwen3.5-122B-A10B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "revision": "f4cb0b62dd608c596f0edacd200363676a826abc",
+      "bytes": 74208240224,
+      "sha256": "ee482a86498a6815ba5cbf1f9fb354d3298d578b64f585f36d619f4f2b50550e",
+      "layers": 48,
+      "quant": "Q4_K_M"
+    }
+  ]
+}
+</script>
+  <script type="module">const GIB = 2 ** 30;
+const CONTEXTS = [32768, 16384, 8192, 4096, 2048, 1024];
+const DISCRETE = new Set(["nvidia", "amd", "intel"]);
+const QWEN = { temperature: 0.7, topP: 0.8, topK: 20, minP: 0, presence: 1.5, repeat: 1 };
+const SAMPLING = {
+  qwen35: QWEN,
+  qwen36: QWEN,
+  qwen38: QWEN,
+  "gemma-e4b": { temperature: 1, topP: 0.95, topK: 64 },
+  "gemma-12b": { temperature: 0.6, topP: 0.9, topK: 64, minP: 0.05, repeat: 1.1 },
+  llama: { temperature: 0.6, topP: 0.9 },
+  mistral: { temperature: 0.15 },
+};
+
+export function parseCapacity(value) {
+  const digits = [..."۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩"];
+  const normalized = String(value).trim().replace(/[۰-۹٠-٩]/g, char => digits.indexOf(char) % 10)
+    .replace("٫", ".");
+  return /^\d+(\.\d+)?$/.test(normalized) ? Number(normalized) : NaN;
+}
+
+function planFor(model, system, context) {
+  const weight = model.bytes / GIB;
+  const ramBudget = system.ram - Math.min(10, Math.max(1.5, system.ram * 0.25));
+  const gpuBudget = system.vram - Math.min(4, Math.max(0.75, system.vram * 0.12));
+  const cache = model.kv_gib_per_1k * context / 1024;
+  const runtime = Math.max(0.65, weight * 0.05);
+  const total = weight * 1.03 + cache + runtime;
+
+  if (DISCRETE.has(system.accelerator) && system.ram >= 4) {
+    const staging = Math.max(0.8, weight * 0.08);
+    if (total <= gpuBudget && staging <= ramBudget) {
+      return { mode: "gpu", context, layers: "Max", cache: true };
+    }
+
+    // Reserve space for temporary buffers and for uneven weight sizes between layers.
+    const fraction = Math.min(0.9, (gpuBudget - runtime) / (weight * 1.25));
+    const layers = Math.floor(fraction * model.layers);
+    if (layers > 0 && total - weight * (layers / model.layers) * 0.85 + staging <= ramBudget) {
+      return { mode: "hybrid", context, layers, cache: false };
+    }
+  }
+
+  if (total <= ramBudget) {
+    if (system.accelerator === "apple") {
+      return { mode: "unified", context, layers: "Max", cache: true };
+    }
+    if (system.accelerator === "shared") {
+      return { mode: "shared", context, layers: "Auto", cache: false };
+    }
+    return { mode: "cpu", context, layers: 0, cache: false };
+  }
+  return null;
+}
+
+const MODE_RANK = { gpu: 0, unified: 0, shared: 1, hybrid: 1, cpu: 2 };
+
+function settingsFor(model, system, plan) {
+  const tight = system.ram <= 8 || plan.context <= 2048 || (plan.mode === "hybrid" && system.vram <= 6);
+  const batch = tight ? 256 : 512;
+  const accelerated = plan.mode !== "cpu";
+  return {
+    ...plan, batch, physicalBatch: batch / 2,
+    backend: accelerated ? {
+      apple: "Metal", nvidia: "CUDA", amd: "Vulkan", intel: "Vulkan", shared: "Vulkan",
+    }[system.accelerator] : "CPU",
+    threads: system.cores || "Auto",
+    sampling: SAMPLING[model.profile],
+  };
+}
+
+export function recommend(models, system) {
+  const contexts = CONTEXTS.filter(context => context <= system.context);
+  const results = [];
+  let diskExcluded = 0;
+
+  for (const model of models) {
+    const plan = contexts.map(context => planFor(model, system, context)).find(Boolean);
+    if (!plan) continue;
+    if (system.disk !== null && model.bytes / GIB + 0.5 > system.disk) {
+      diskExcluded += 1;
+      continue;
+    }
+    results.push({ model, settings: settingsFor(model, system, plan) });
+  }
+
+  results.sort((a, b) => {
+    const context = b.settings.context - a.settings.context;
+    const mode = MODE_RANK[a.settings.mode] - MODE_RANK[b.settings.mode];
+    const size = a.model.bytes - b.model.bytes;
+    if (system.priority === "speed") return context || mode || size;
+    if (system.priority === "capacity") return context || -size || mode;
+    return context || mode || -size;
+  });
+  return { results, diskExcluded };
+}
+
+const catalog = JSON.parse(document.getElementById("catalog").textContent);
+const form = document.getElementById("hardware");
+const fields = form.elements;
+const error = document.getElementById("error");
+const results = document.getElementById("results");
+const cards = document.getElementById("cards");
+const feedback = document.getElementById("feedback");
+const format = new Intl.NumberFormat("fa-IR");
+const modeLabels = {
+  gpu: "اجرای GPU", hybrid: "اجرای ترکیبی CPU و GPU", cpu: "اجرای CPU",
+  shared: "گرافیک مجتمع", unified: "حافظهٔ یکپارچه",
+};
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function link(label, href, className = "") {
+  const anchor = el("a", className, label);
+  anchor.href = href;
+  return anchor;
+}
+
+function capacity(field, label, min, max, optional = false, integer = false) {
+  if (optional && !field.value.trim()) return null;
+  const value = parseCapacity(field.value);
+  if (!Number.isFinite(value) || value < min || value > max || (integer && !Number.isInteger(value))) {
+    if (field.closest("details")) field.closest("details").open = true;
+    field.setAttribute("aria-invalid", "true");
+    field.focus();
+    throw new Error(`${label} را ${integer ? "به‌صورت عدد صحیح " : ""}بین ${format.format(min)} و ${format.format(max)} وارد کنید.`);
+  }
+  return value;
+}
+
+function syncHardware() {
+  const mac = fields.os.value === "mac";
+  fields.accelerator.disabled = mac;
+  fields.accelerator.querySelector('option[value="apple"]').disabled = !mac;
+  if (mac) fields.accelerator.value = "apple";
+  else if (fields.accelerator.value === "apple") fields.accelerator.value = "cpu";
+
+  const dedicated = DISCRETE.has(fields.accelerator.value);
+  document.getElementById("vram-field").hidden = !dedicated;
+  fields.vram.disabled = !dedicated;
+  document.getElementById("ram-label").textContent = mac ? "حافظهٔ یکپارچه (Unified Memory)" : "حافظهٔ سیستم (RAM)";
+  document.getElementById("memory-note").textContent = dedicated
+    ? "برای VRAM، حافظهٔ اختصاصی همان کارتی را وارد کنید که در LM Studio انتخاب می‌کنید."
+    : "فقط ظرفیت کل حافظهٔ سیستم را وارد کنید. ارقام فارسی و انگلیسی پذیرفته می‌شوند.";
+}
+
+function configuration({ model, settings }) {
+  const reasoning = model.profile.startsWith("qwen") || model.profile.startsWith("gemma");
+  const samplingLabels = {
+    temperature: "Temperature", topP: "Top P", topK: "Top K",
+    minP: "Min P", presence: "Presence Penalty", repeat: "Repeat Penalty",
+  };
+  const offload = settings.mode === "hybrid" ? `${settings.layers} layers (start)` : settings.layers;
+  return [
+    ["Runtime", `llama.cpp · ${settings.backend}`],
+    ["Context Length", settings.context],
+    ["GPU Offload", offload],
+    ["CPU Threads", settings.threads],
+    ["Evaluation Batch Size", settings.batch],
+    ["Physical Batch Size*", settings.physicalBatch],
+    ["Max Concurrent Predictions*", 1],
+    ["Offload KV Cache to GPU*", settings.cache ? "On" : "Off"],
+    ["Flash Attention*", settings.mode === "cpu" ? "Runtime default" : "On if supported"],
+    ["Try mmap()*", "On"],
+    ["Keep Model in Memory*", "Off"],
+    ["Enable Thinking*", reasoning ? "Off" : "—"],
+    ["Vision", "Text GGUF only"],
+    ...Object.entries(settings.sampling).map(([key, value]) => [samplingLabels[key], value]),
+  ];
+}
+
+async function copySettings(button, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = "کپی شد";
+    feedback.textContent = "تنظیمات LM Studio کپی شد.";
+  } catch {
+    const fallback = el("textarea", "copy-fallback");
+    fallback.value = text;
+    fallback.readOnly = true;
+    fallback.setAttribute("aria-label", "تنظیمات برای کپی دستی");
+    button.replaceWith(fallback);
+    fallback.focus();
+    fallback.select();
+    feedback.textContent = "متن تنظیمات انتخاب شد. از کلید کپی استفاده کنید.";
+  }
+}
+
+function modelCard(result, index) {
+  const { model, settings } = result;
+  const article = el("article", index === 0 ? "card featured" : "card");
+  const meta = el("div", "card-meta");
+  meta.append(el("span", "mode", modeLabels[settings.mode]));
+  if (index === 0) meta.append(el("span", "first", "پیشنهاد اول"));
+
+  const name = el("h3", "model-name", model.name);
+  name.dir = "ltr";
+  const caption = el("p", "model-caption", `${model.publisher}  ·  ${model.quant}  ·  ${(model.bytes / GIB).toFixed(2)} GiB`);
+  caption.dir = "ltr";
+  const description = el("p", "model-description", model.description);
+  const highlights = el("div", "metrics");
+  for (const [label, value] of [["Context", format.format(settings.context)], ["Runtime", settings.backend]]) {
+    const tile = el("div", "metric");
+    tile.append(el("span", "", label), el("strong", "", value));
+    highlights.append(tile);
+  }
+
+  const settingsBox = el("details", "settings");
+  settingsBox.open = index === 0;
+  settingsBox.append(el("summary", "", "تنظیمات LM Studio"));
+  const rows = configuration(result);
+  const config = el("dl", "config");
+  config.dir = "ltr";
+  for (const [label, value] of rows) {
+    const row = el("div", "config-row");
+    row.append(el("dt", "", label), el("dd", "", value));
+    config.append(row);
+  }
+  const estimateParam = settings.mode === "cpu" ? "off"
+    : settings.mode === "hybrid" ? (settings.layers / model.layers).toFixed(2)
+    : settings.layers === "Max" ? "max" : null;
+  const command = `lms load "MODEL_KEY" --context-length ${settings.context}${estimateParam ? ` --gpu ${estimateParam}` : ""} --estimate-only`;
+  const metadataNote = el("p", "hint", "* اگر گزینه در runtime موجود است. برای Offload ترکیبی عدد لایه‌ها تخمین شروع است.");
+  const commandBox = el("code", "command", command);
+  commandBox.dir = "ltr";
+  settingsBox.append(config, metadataNote, el("p", "hint", "کلید مدل را از lms ls بردارید و حافظه را پیش از بارگذاری تخمین بزنید."), commandBox);
+  if (settings.backend === "Vulkan") {
+    settingsBox.append(el("p", "hint", "Vulkan را وقتی انتخاب کنید که LM Studio پردازندهٔ گرافیکی را شناسایی کند. در غیر این صورت CPU را در فرم انتخاب کنید."));
+  }
+
+  const actions = el("div", "card-actions");
+  const repo = `https://huggingface.co/${model.repo}`;
+  const download = `${repo}/resolve/${model.revision}/${encodeURIComponent(model.file)}?download=true`;
+  const copyButton = el("button", "copy", "کپی تنظیمات");
+  copyButton.type = "button";
+  copyButton.addEventListener("click", () => copySettings(copyButton, [
+    model.name,
+    model.file,
+    ...rows.map(([label, value]) => `${label}: ${value}`),
+    "",
+    command,
+  ].join("\n")));
+  actions.append(link("دانلود GGUF", download, "download"), link("منبع مدل", repo), copyButton);
+  article.append(meta, name, caption, description, highlights, settingsBox, actions);
+  return article;
+}
+
+form.addEventListener("change", event => {
+  if (event.target === fields.os || event.target === fields.accelerator) syncHardware();
+  results.hidden = true;
+});
+form.addEventListener("input", event => {
+  event.target.removeAttribute("aria-invalid");
+  error.hidden = true;
+  results.hidden = true;
+});
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  error.hidden = true;
+  results.hidden = true;
+  let system;
+  try {
+    system = {
+      accelerator: fields.accelerator.value,
+      ram: capacity(fields.ram, "RAM", 2, 512),
+      vram: fields.vram.disabled ? 0 : capacity(fields.vram, "VRAM", 1, 256),
+      disk: capacity(fields.disk, "فضای آزاد دیسک", 0, 8192, true),
+      cores: capacity(fields.cores, "تعداد هسته‌های فیزیکی", 1, 256, true, true),
+      context: Number(fields.context.value),
+      priority: fields.priority.value,
+    };
+  } catch (issue) {
+    error.textContent = issue.message;
+    error.hidden = false;
+    return;
+  }
+
+  const matches = recommend(catalog.models, system);
+  const reduced = matches.results.filter(item => item.settings.context < system.context).length;
+  document.getElementById("result-count").textContent = `${format.format(matches.results.length)} مدل`;
+  const notes = [];
+  if (!matches.results.length) notes.push("مدلی با این بودجهٔ حافظه و دیسک پیدا نشد.");
+  if (reduced) notes.push(`برای ${format.format(reduced)} مدل، Context قابل شروع کمتر از مقدار درخواستی است.`);
+  if (matches.diskExcluded) notes.push(`${format.format(matches.diskExcluded)} مدل به دلیل فضای دیسک کنار گذاشته شد.`);
+  if (notes.length === 0) notes.push("تنظیمات براساس حافظهٔ واردشده تخمین زده شده‌اند. قبل از بارگذاری از برآورد LM Studio استفاده کنید.");
+  document.getElementById("summary").textContent = notes.join(" ");
+  cards.replaceChildren(...matches.results.map(modelCard));
+  results.hidden = false;
+  document.getElementById("result-heading").focus();
+});
+
+document.getElementById("catalog-count").textContent = `${format.format(catalog.models.length)} مدل GGUF`;
+const date = el("bdi", "", catalog.verified_on);
+date.dir = "ltr";
+document.getElementById("catalog-date").append("بررسی فایل‌ها در ", date);
+syncHardware();
+</script>
+</body>
+</html>

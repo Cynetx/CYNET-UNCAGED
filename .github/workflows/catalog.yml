@@ -7,6 +7,9 @@ on:
       - catalog.json
       - README.md
       - scripts/check_catalog.py
+      - scripts/build_picker.py
+      - picker/**
+      - docs/index.html
       - .github/workflows/catalog.yml
   workflow_dispatch:
 
@@ -22,3 +25,5 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_catalog.py
+      - run: python3 scripts/build_picker.py --check
+      - run: node --test picker/recommend.test.mjs

@@ -2,6 +2,8 @@
 
 [بازگشت به انتخاب مدل و لینک دانلود](../README.md#انتخاب-سریع)
 
+برای پروفایل شامل GPU، Context، Batch و نمونه‌گیری مختص هر مدل، [انتخاب‌گر LM Studio](https://cynetx.github.io/CYNET-UNCAGED/) را باز کنید. [فایل HTML برای اجرای آفلاین](index.html)
+
 این پروفایل‌ها برای **یک چت متنی** با `Q4_K_M` و Think خاموش تنظیم شده‌اند. برای شروع فایل GGUF اصلی را از جدول دانلود کنید. فایل `mmproj` برای ورودی تصویری است و در این پروفایل لازم نیست.
 
 ## LM Studio
@@ -31,9 +33,9 @@ lms ls
 lms load "MODEL_KEY" --context-length 4096 --estimate-only
 ```
 
-### RX 580
+### انتخاب runtime برای GPU
 
-با RX 580 هشت‌گیگ و RAM شانزده‌گیگ، 9B را با **llama.cpp Vulkan**، Context **۴۰۹۶**، Evaluation Batch **۵۱۲**، Physical Batch **۲۵۶** و Offload خودکار شروع کنید. درایور باید Vulkan را به runtime ارائه دهد. هنگام اجرا Device و تعداد لایه‌های Offloadشده را در لاگ بخوانید. در llama.cpp می‌توانید پیش از بارگذاری `llama-server --list-devices` را اجرا کنید. اگر کارت شناسایی نشد، درایور و backend را بررسی کنید و فعلاً با 4B یا CPU ادامه دهید. RX 580 در جدول رسمی ROCm نرم‌افزار Ollama فهرست نشده است. [راهنمای ساخت Vulkan در llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md#vulkan) · [جدول GPUهای Ollama](https://docs.ollama.com/gpu)
+برای NVIDIA ابتدا CUDA، برای AMD و Intel درایور سازگار Vulkan و برای GGUF روی Apple Silicon موتور Metal را بررسی کنید. در مدل‌لودر و لاگ، Device و تعداد لایه‌های منتقل‌شده را بخوانید. برای سیستم‌های دارای گرافیک مجتمع یا Apple Silicon فقط ظرفیت کل حافظهٔ اشتراکی را در نظر بگیرید. اگر GPU شناسایی نشد، درایور و runtime را بررسی و پروفایل CPU را هم امتحان کنید. [گزینه‌های runtime در LM Studio](https://lmstudio.ai/blog/lmstudio-v0.3.9)
 
 ## Ollama
 
@@ -93,7 +95,7 @@ llama-server -m "Qwen3.8-27B-uncensored-Q4_K_M.gguf" \
 
 ## تنظیمات تولید پاسخ
 
-مقادیر پیشنهادی Qwen برای پاسخ متنی عمومی با Thinking خاموش در هر سه مدل مشترک‌اند. اگر برنامهٔ شما گزینه‌ای را نمایش نمی‌دهد، از گزینه‌های موجود استفاده کنید. اگر Presence Penalty باعث ترکیب زبان‌ها در پاسخ فارسی شد، آن را کاهش دهید. [Qwen3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B#best-practices) · [Qwen3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B#best-practices) · [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B#best-practices)
+این جدول مربوط به خانوادهٔ Qwen برای پاسخ متنی عمومی با Thinking خاموش است. برای Gemma، Llama و Mistral از تنظیمات مخصوص مدل در انتخاب‌گر استفاده کنید. اگر Presence Penalty باعث ترکیب زبان‌ها در پاسخ فارسی شد، آن را کاهش دهید. [Qwen3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B#best-practices) · [Qwen3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B#best-practices) · [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B#best-practices)
 
 | گزینه | مقدار شروع |
 | :--- | ---: |

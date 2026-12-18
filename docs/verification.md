@@ -16,9 +16,9 @@
 
 <a id="test"></a>
 
-## آزمون فارسی برای فیلم آموزشی
+## آزمون فارسی روی دستگاه خودتان
 
-نسخهٔ 9B را روی سیستم هدف با `Q4_K_M`، Think و Vision خاموش و Context **۴۰۹۶** اجرا کنید. اگر روی ۸ گیگ VRAM وضعیت پایدار بود، همان آزمون را با **۸۱۹۲** تکرار کنید. هر درخواست را در چت تازه و با یک System Prompt مشترک امتحان کنید.
+مدل منتخب را با `Q4_K_M` و پروفایل متنی انتخاب‌گر اجرا کنید. در صورت وجود حافظهٔ آزاد کافی، همان آزمون را با Context بالاتر تکرار کنید. هر درخواست را در چت تازه و با یک System Prompt مشترک امتحان کنید.
 
 | درخواست نمونه | معیار بررسی |
 | :--- | :--- |
@@ -33,10 +33,19 @@
 
 | بررسی | نتیجه |
 | :--- | :--- |
-| فایل‌های 4B، 9B و 27B | نام، بایت دقیق و SHA-256 هر سه فایل در متادیتای Hugging Face، روی revision ثابت و شاخهٔ فعلی ناشر تطبیق داده شدند. |
+| فایل‌های کاتالوگ | نام، بایت دقیق و SHA-256 همهٔ فایل‌ها با متادیتای ناشر روی revision ثابت و شاخهٔ فعلی تطبیق داده می‌شوند. |
 | گزینه‌های نمونهٔ llama.cpp | با مستندات و `--help` نسخهٔ `b13435` بررسی شدند. |
-| نتیجهٔ LM Studio روی RX 580 | در انتظار اجرای آزمون روی سیستم هدف. |
-| سرعت و کیفیت فارسی 4B و 27B | اندازه‌گیری CYNET ثبت نشده است. |
+| سرعت، حافظهٔ واقعی و کیفیت فارسی | وابسته به مدل، runtime و دستگاه است. برای مدل‌های کاتالوگ بنچمارک عمومی اجرا روی سخت‌افزار مخاطب ثبت نشده است. |
+
+## روش تخمین انتخاب‌گر
+
+۱. اندازهٔ GGUF از بایت دقیق فایل می‌آید. ابزار برای سیستم‌عامل و رابط برنامه بخشی از RAM و VRAM را کنار می‌گذارد و هزینهٔ runtime و KV Cache را با Context انتخابی تخمین می‌زند. ضرایب فایل کاتالوگ حاشیهٔ تخمین‌اند.
+
+۲. هر مدل در Context خواسته‌شده سنجیده می‌شود. اگر جا نشود، Contextهای کوچک‌تر بررسی می‌شوند. برای GPU مجزا، اجرای کامل، Offload بخشی از لایه‌ها و سپس CPU بررسی می‌شود. در حافظهٔ مشترک یا Apple Silicon وزن‌ها از همان بودجهٔ RAM کسر می‌شوند. در صورت وارد کردن فضای دیسک، فایل‌های بزرگ‌تر از بودجهٔ دیسک حذف می‌شوند.
+
+۳. ابعاد مدل واقعی‌اند، اما اندازهٔ لایه‌ها یکسان نیست. عدد لایه‌های Offload در حالت ترکیبی با حاشیه محاسبه می‌شود. پیش از بارگذاری `lms load MODEL_KEY --estimate-only` را با Context و GPU پیشنهادی اجرا کنید. [برآورد منابع LM Studio](https://lmstudio.ai/docs/cli/local-models/load#estimate-resources-without-loading)
+
+پروفایل چت متنی Qwen از توصیه‌های non-thinking شروع می‌شود. پروفایل‌های Gemma از کارت همان نسخه می‌آیند. برای Llama از تنظیمات دموی مدل پایه و برای Mistral از دمای پیشنهادی ناشر استفاده شده است. گزینه‌های نمونه‌گیری که در خروجی پروفایل نیستند روی پیش‌فرض مدل می‌مانند. [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-9B#best-practices) · [Qwen3.6](https://huggingface.co/Qwen/Qwen3.6-35B-A3B#best-practices) · [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B#best-practices) · [Gemma E4B](https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive#recommended-settings) · [Gemma 12B](https://huggingface.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced#recommended-sampling) · [Llama 3.2](https://huggingface.co/spaces/huggingface-projects/llama-3.2-3B-Instruct/blob/main/app.py) · [Mistral Small 3.2](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506#usage)
 
 ## بازبینی کاتالوگ
 
@@ -49,3 +58,5 @@ python3 scripts/check_catalog.py
 همین بررسی در [GitHub Actions](https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml) با تغییر کاتالوگ در `main` اجرا می‌شود و از بخش Actions هم می‌توانید آن را دستی اجرا کنید.
 
 اگر ناشر فایل را عوض کرد، بعد از بازبینی نسخهٔ جدید، revision، بایت و SHA-256 را در کاتالوگ به‌روز کنید و `python3 scripts/check_catalog.py --write-readme` را اجرا کنید. تاریخ `verified_on` تاریخ آخرین بررسی ثبت‌شده است.
+
+پس از تغییر کاتالوگ یا کد انتخاب‌گر، فایل وب و آفلاین را با `python3 scripts/build_picker.py` دوباره بسازید.
