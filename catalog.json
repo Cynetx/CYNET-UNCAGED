@@ -1,0 +1,38 @@
+{
+  "verified_on": "2026-12-18",
+  "models": [
+    {
+      "tier": "اقتصادی",
+      "name": "Qwen3.5 4B",
+      "publisher": "HauhauCS · Aggressive",
+      "repo": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+      "revision": "c09cdbcdb1fefad6d335809d445621b5f5ba0c6e",
+      "file": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "bytes": 2707513696,
+      "sha256": "79e28ecacf84e75b6056cf4059636d435aa9eb67795780f7b7dbc7d32a962741",
+      "hardware": "۸ تا ۱۶ گیگ RAM، CPU یا GPU چهارگیگ"
+    },
+    {
+      "tier": "متوسط · انتخاب اصلی",
+      "name": "Qwen3.5 9B",
+      "publisher": "HauhauCS · Aggressive",
+      "repo": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+      "revision": "0a41c68809d375475f954be12ba7c40efa56c2a9",
+      "file": "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+      "bytes": 5627044224,
+      "sha256": "2ca636d9e81d3d23ca9b60c234fe185d30ec082eeba69ce770fdb0c76559a4f5",
+      "hardware": "۱۶ گیگ RAM، GPU شش تا هشت گیگ یا CPU"
+    },
+    {
+      "tier": "حرفه‌ای",
+      "name": "Qwen3.8 27B",
+      "publisher": "ressl · Uncensored",
+      "repo": "ressl/Qwen3.8-27B-uncensored-GGUF",
+      "revision": "50866b356d89d7e6de7120328d91cfda8df9d770",
+      "file": "Qwen3.8-27B-uncensored-Q4_K_M.gguf",
+      "bytes": 16810714496,
+      "sha256": "3b5a605b61814f2387ef85029b7d8d85953978dac003ba51f4c84d8683f509a9",
+      "hardware": "۳۲ گیگ RAM، ترجیحاً GPU بیست‌وچهار گیگ"
+    }
+  ]
+}
