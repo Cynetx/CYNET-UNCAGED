@@ -30,9 +30,10 @@ def main():
         ),
         "FONT LICENSE": read(ASSETS / "Vazirmatn-OFL.txt"),
         "CATALOG": read(ROOT / "catalog.json").replace("<", "\\u003c"),
-        "SCRIPT": read(SOURCE / "recommend.mjs") + "\n" + read(SOURCE / "ui.js"),
+        "PERSIAN SAMPLES": read(SOURCE / "samples.json").replace("<", "\\u003c"),
+        "SCRIPT": "\n".join(read(SOURCE / name) for name in ("recommend.mjs", "ui.js", "guide.js", "samples.js")),
     }
-    html = read(SOURCE / "template.html")
+    html = read(SOURCE / "template.html").replace("<!-- HARDWARE GUIDE -->", read(SOURCE / "guide.html"))
     for key, value in replacements.items():
         html = html.replace(f"/* {key} */", value)
     if options.check:

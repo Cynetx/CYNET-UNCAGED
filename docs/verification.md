@@ -51,6 +51,14 @@
 
 پروفایل چت متنی Qwen از توصیه‌های non-thinking شروع می‌شود. پروفایل‌های Gemma از کارت همان نسخه می‌آیند. برای Llama از تنظیمات دموی مدل پایه و برای Mistral از دمای پیشنهادی ناشر استفاده شده است. گزینه‌های نمونه‌گیری که در خروجی پروفایل نیستند روی پیش‌فرض مدل می‌مانند. [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-9B#best-practices) · [Qwen3.6](https://huggingface.co/Qwen/Qwen3.6-35B-A3B#best-practices) · [Qwen3.8](https://huggingface.co/Qwen/Qwen3.8-27B#best-practices) · [Gemma E4B](https://huggingface.co/HauhauCS/Gemma-4-E4B-Uncensored-HauhauCS-Aggressive#recommended-settings) · [Gemma 12B](https://huggingface.co/HauhauCS/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced#recommended-sampling) · [Llama 3.2](https://huggingface.co/spaces/huggingface-projects/llama-3.2-3B-Instruct/blob/main/app.py) · [Mistral Small 3.2](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506#usage)
 
+<a id="persian-samples"></a>
+
+## نمونهٔ پاسخ فارسی
+
+در [بخش نمونه‌های فارسی](https://cynetx.github.io/CYNET-UNCAGED/#persian-samples)، متن ثبت‌شدهٔ پاسخ برای درخواست‌های یکسان نمایش داده می‌شود. فایل GGUF هر مدل پیش از اجرا با SHA-256 کاتالوگ تطبیق داده شده و هر پاسخ به هش همان فایل وصل است. متن پاسخ، درخواست‌ها، تنظیمات و دلیل پایان تولید در [دادهٔ نمونه‌ها](../picker/samples.json) ثبت شده‌اند.
+
+نمونه‌ها با <span dir="ltr">llama.cpp b13435</span> روی CPU، زمینهٔ ۴۰۹۶ توکن، یک درخواست هم‌زمان و حالت Thinking خاموش ثبت شده‌اند. هر درخواست در یک گفت‌وگوی تازه با همان پیام سیستمی و مقدار <span dir="ltr">seed</span> اجرا شده است. معیار دیدن نمونه‌ها، روانی متن و رعایت جزئیات درخواست است.
+
 ## بازبینی کاتالوگ
 
 <div dir="ltr" align="left">

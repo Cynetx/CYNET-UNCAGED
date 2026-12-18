@@ -14,6 +14,7 @@
       <a href="https://github.com/Cynetx/CYNET-UNCAGED" class="brand" dir="ltr" lang="en"><i aria-hidden="true"></i> CYNET-UNCAGED</a>
       <nav aria-label="راهنما">
         <a href="https://github.com/Cynetx/CYNET-UNCAGED#انتخاب-سریع">کاتالوگ مدل‌ها</a>
+        <a id="samples-link" href="#persian-samples" hidden>نمونه پاسخ</a>
         <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/run.md#lm-studio">راهنمای اجرا <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -24,6 +25,7 @@
       <div class="hero-copy">
         <h1 id="hero-title">مدل مناسب،<br><span>برای سیستم تو</span></h1>
         <p>سخت‌افزارت را وارد کن. مدل سازگار، لینک دانلود و تنظیمات <bdi dir="ltr" lang="en">LM Studio</bdi> را یک‌جا بگیر.</p>
+        <button class="hero-guide" data-open-guide type="button" aria-haspopup="dialog">پیدا کردن مشخصات دستگاه <span aria-hidden="true">←</span></button>
       </div>
       <section class="memory-panel" aria-labelledby="memory-title">
         <div class="memory-header">
@@ -47,6 +49,9 @@
       <form id="hardware" class="panel" novalidate>
         <div class="panel-heading">
           <h2>مشخصات سیستم</h2>
+          <button id="guide-trigger" class="guide-trigger" data-open-guide type="button" aria-haspopup="dialog">
+            <span aria-hidden="true">؟</span> مشخصاتم رو نمی‌دونم
+          </button>
         </div>
         <div class="fields">
           <label>سیستم‌عامل
@@ -135,6 +140,24 @@
       <p id="summary" class="hint" role="status"></p>
       <div id="cards" class="cards"></div>
     </section>
+    <section id="persian-samples" class="persian-samples panel" aria-labelledby="sample-heading" hidden>
+      <div class="section-heading">
+        <h2 id="sample-heading">نمونه پاسخ فارسی</h2>
+        <span class="count">خروجی ثبت‌شده</span>
+      </div>
+      <p class="hint">یک درخواست، چند خروجی. رعایت جزئیات و روانی متن را کنار هم ببین.</p>
+      <div class="sample-choices" id="sample-choices" role="group" aria-label="نوع درخواست آزمایشی"></div>
+      <div class="sample-prompt">
+        <div class="sample-prompt-header">
+          <h3>درخواست یکسان</h3>
+          <button class="copy sample-copy" id="sample-copy" type="button">کپی درخواست</button>
+        </div>
+        <blockquote id="sample-prompt"></blockquote>
+      </div>
+      <div class="sample-cards" id="sample-cards" aria-live="polite"></div>
+      <p class="hint sample-method"><span id="sample-run"></span> · <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/docs/verification.md#persian-samples">روش اجرا و فایل داده‌ها ↗</a></p>
+    </section>
+
     <p id="feedback" class="sr-only" role="status"></p>
     <noscript><p class="notice">برای انتخاب‌گر <bdi dir="ltr" lang="en">JavaScript</bdi> را فعال کن یا <a href="https://github.com/Cynetx/CYNET-UNCAGED#readme">جدول مدل‌ها</a> را ببین.</p></noscript>
 
@@ -168,8 +191,10 @@
     </span>
     <a href="https://github.com/Cynetx/CYNET-UNCAGED/blob/main/catalog.json">کاتالوگ و هش فایل‌ها</a>
   </footer>
+  <!-- HARDWARE GUIDE -->
   <script type="text/plain" id="font-license">/* FONT LICENSE */</script>
   <script id="catalog" type="application/json">/* CATALOG */</script>
+  <script id="persian-sample-data" type="application/json">/* PERSIAN SAMPLES */</script>
   <script type="module">/* SCRIPT */</script>
 </body>
 </html>

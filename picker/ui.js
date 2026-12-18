@@ -1,4 +1,6 @@
 const catalog = JSON.parse(document.getElementById("catalog").textContent);
+const persianSamples = JSON.parse(document.getElementById("persian-sample-data").textContent);
+const testedFiles = new Set(persianSamples.cases.flatMap(example => example.answers.map(answer => answer.sha256)));
 const form = document.getElementById("hardware");
 const fields = form.elements;
 const error = document.getElementById("error");
@@ -91,6 +93,18 @@ function showMemory() {
   document.getElementById("vram-bar").style.setProperty("--capacity", `${validVram ? 100 * vram / scale : 0}%`);
 }
 
+function applyHardware(profile, activePreset = null) {
+  for (const [name, value] of Object.entries(profile)) {
+    fields[name].value = typeof value === "number" ? format.format(value) : value;
+    fields[name].removeAttribute("aria-invalid");
+  }
+  for (const preset of presetButtons) preset.setAttribute("aria-pressed", String(preset === activePreset));
+  syncHardware();
+  showMemory();
+  results.hidden = true;
+  error.hidden = true;
+}
+
 function configuration({ model, settings }) {
   const reasoning = model.profile.startsWith("qwen") || model.profile.startsWith("gemma");
   const samplingLabels = {
@@ -116,16 +130,16 @@ function configuration({ model, settings }) {
   ];
 }
 
-async function copySettings(button, text) {
+async function copySettings(button, text, confirmation = "تنظیمات LM Studio کپی شد.") {
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = "کپی شد";
-    feedback.textContent = "تنظیمات LM Studio کپی شد.";
+    feedback.textContent = confirmation;
   } catch {
     const fallback = el("textarea", "copy-fallback");
     fallback.value = text;
     fallback.readOnly = true;
-    fallback.setAttribute("aria-label", "تنظیمات برای کپی دستی");
+    fallback.setAttribute("aria-label", "متن برای کپی دستی");
     button.replaceWith(fallback);
     fallback.focus();
     fallback.select();
@@ -199,6 +213,7 @@ function modelCard(result, index) {
     command,
   ].join("\n")));
   actions.append(link("دانلود مدل", download, "download"), copyButton, link("صفحهٔ ناشر ↗", repo));
+  if (testedFiles.has(model.sha256)) actions.append(link("نمونهٔ فارسی ↓", "#persian-samples"));
   article.append(meta, name, caption, description, highlights, settingsBox, actions);
   return article;
 }
@@ -218,17 +233,7 @@ form.addEventListener("input", event => {
   results.hidden = true;
 });
 for (const button of presetButtons) {
-  button.addEventListener("click", () => {
-    for (const [name, value] of Object.entries(presets[button.dataset.preset])) {
-      fields[name].value = typeof value === "number" ? format.format(value) : value;
-      fields[name].removeAttribute("aria-invalid");
-    }
-    for (const preset of presetButtons) preset.setAttribute("aria-pressed", String(preset === button));
-    syncHardware();
-    showMemory();
-    results.hidden = true;
-    error.hidden = true;
-  });
+  button.addEventListener("click", () => applyHardware(presets[button.dataset.preset], button));
 }
 form.addEventListener("submit", event => {
   event.preventDefault();

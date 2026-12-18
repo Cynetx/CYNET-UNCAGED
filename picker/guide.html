@@ -1,0 +1,132 @@
+<dialog id="hardware-help" class="guide" aria-labelledby="guide-title">
+  <form id="hardware-guide" class="guide-form" novalidate>
+    <header class="guide-header">
+      <div>
+        <span class="guide-kicker">راهنمای مشخصات دستگاه</span>
+        <h2 id="guide-title" tabindex="-1">روی چه دستگاهی اجرا می‌کنی؟</h2>
+      </div>
+      <button id="guide-close" class="guide-close" type="button" aria-label="بستن راهنمای مشخصات">×</button>
+    </header>
+    <ol class="guide-progress" aria-label="مراحل راهنما">
+      <li aria-current="step"><span aria-hidden="true">۱</span> دستگاه</li>
+      <li><span aria-hidden="true">۲</span> حافظه</li>
+      <li><span aria-hidden="true">۳</span> <span id="guide-last-label">گرافیک</span></li>
+    </ol>
+
+    <section data-guide-step="0">
+      <p class="guide-lead">سیستمی را انتخاب کن که قرار است مدل روی آن اجرا شود.</p>
+      <fieldset class="guide-options">
+        <legend class="sr-only">سیستم‌عامل</legend>
+        <label class="guide-choice">
+          <input type="radio" name="platform" value="windows">
+          <span class="guide-choice-icon windows-icon" aria-hidden="true">▦</span>
+          <span><strong dir="ltr" lang="en">Windows</strong><small>کامپیوتر یا لپ‌تاپ ویندوزی</small></span>
+        </label>
+        <label class="guide-choice">
+          <input type="radio" name="platform" value="mac">
+          <span class="guide-choice-icon mac-icon" aria-hidden="true">⌘</span>
+          <span><strong dir="ltr" lang="en">macOS</strong><small>مک‌بوک، مک مینی یا آی‌مک</small></span>
+        </label>
+        <label class="guide-choice">
+          <input type="radio" name="platform" value="linux">
+          <span class="guide-choice-icon linux-icon" aria-hidden="true">›_</span>
+          <span><strong dir="ltr" lang="en">Linux</strong><small>دسکتاپ یا سرور لینوکسی</small></span>
+        </label>
+      </fieldset>
+    </section>
+
+    <section data-guide-step="1" hidden>
+      <div data-guide-platform="windows">
+        <p class="guide-lead">در تنظیمات ویندوز، از مسیر زیر ظرفیت نصب‌شده را پیدا کن.</p>
+        <div class="guide-route" dir="ltr" lang="en"><span>Settings</span><i>›</i><span>System</span><i>›</i><span>About</span></div>
+        <div class="guide-example" dir="ltr"><span>Installed RAM</span><strong>16.0 GB</strong></div>
+        <p class="hint">در این نمونه عدد قابل‌ورود <strong>۱۶</strong> است. <a href="https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device">راهنمای مایکروسافت ↗</a></p>
+      </div>
+      <div data-guide-platform="mac" hidden>
+        <p class="guide-lead">از منوی اپل در گوشهٔ صفحه، اطلاعات مک را باز کن.</p>
+        <div class="guide-route" dir="ltr" lang="en"><span>Apple menu</span><i>›</i><span>About This Mac</span><i>›</i><span>Memory</span></div>
+        <div class="guide-example" dir="ltr"><span>Chip: Apple M3</span><strong>Memory: 16 GB</strong></div>
+        <label class="guide-chip">در اطلاعات مک چه چیزی نوشته؟
+          <select name="macChip">
+            <option value="">نوع تراشه را انتخاب کن</option>
+            <option value="apple">Chip — تراشهٔ اپل مثل M1 یا M3</option>
+            <option value="intel">Processor — پردازندهٔ Intel</option>
+          </select>
+        </label>
+        <p id="guide-intel-note" class="guide-note" hidden>نسخهٔ فعلی برنامهٔ دسکتاپ روی مک‌های اینتل پشتیبانی نمی‌شود. <a href="https://lmstudio.ai/docs/app/system-requirements#macos">پیش‌نیازهای رسمی LM Studio ↗</a></p>
+      </div>
+      <div data-guide-platform="linux" hidden>
+        <p class="guide-lead">در ترمینال این فرمان را بزن و عدد ستون <bdi dir="ltr">total</bdi> از سطر <bdi dir="ltr">Mem</bdi> را بردار.</p>
+        <div class="guide-command-row">
+          <code class="guide-command" id="linux-ram-command" dir="ltr">free -m</code>
+          <button class="copy guide-copy" type="button" data-guide-copy="linux-ram-command">کپی فرمان</button>
+        </div>
+        <div class="guide-example" dir="ltr"><span>Example · Mem: total</span><strong>15840</strong></div>
+        <p class="hint">می‌توانی عدد خام را با واحد <bdi dir="ltr">MiB</bdi> وارد کنی. اگر ظرفیت را از تنظیمات دستگاه می‌دانی، <bdi dir="ltr">GiB</bdi> را انتخاب کن. <a href="https://man7.org/linux/man-pages/man1/free.1.html">راهنمای فرمان ↗</a></p>
+      </div>
+      <div class="guide-value">
+        <label><span id="guide-ram-label">ظرفیت حافظهٔ سیستم</span>
+          <input name="guideRam" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="۱۶" maxlength="12">
+        </label>
+        <label><span>واحد</span>
+          <select name="ramUnit" dir="ltr"><option value="gib">GiB</option><option value="mib">MiB</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section data-guide-step="2" hidden>
+      <div id="guide-mac-review" class="guide-recap" hidden>
+        <span>حافظهٔ یکپارچهٔ دستگاه</span>
+        <strong id="guide-mac-memory" dir="ltr"></strong>
+        <p>پردازنده و گرافیک مک از همین حافظه استفاده می‌کنند. ظرفیت جداگانه‌ای برای گرافیک وارد نمی‌کنی.</p>
+      </div>
+      <div id="guide-gpu-step">
+        <div data-guide-platform="windows">
+          <p class="guide-lead">در مدیریت وظایف، کارت موردنظر را باز کن و عدد <strong>بعد از علامت /</strong> را از حافظهٔ اختصاصی بردار.</p>
+          <div class="guide-route" dir="ltr" lang="en"><kbd>Ctrl + Shift + Esc</kbd><i>›</i><span>Performance</span><i>›</i><span>GPU</span></div>
+          <div class="guide-example" dir="ltr"><span>Dedicated GPU memory</span><strong>0.3 / <mark>8.0 GB</mark></strong></div>
+          <p class="hint">در این نمونه عدد <strong>۸</strong> را وارد کن. اگر کارت مجزا داری، حافظهٔ <bdi dir="ltr">Shared</bdi> را به آن اضافه نکن. <a href="https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/">راهنمای مایکروسافت ↗</a></p>
+        </div>
+        <div data-guide-platform="linux" hidden>
+          <p class="guide-lead">اگر نوع کارت را نمی‌دانی، در ترمینال فهرست گرافیک را ببین. برای ظرفیت، مشخصات همان کارت را بررسی کن.</p>
+          <div class="guide-command-row">
+            <code class="guide-command" id="linux-gpu-command" dir="ltr">lspci | grep -Ei 'VGA|3D|Display'</code>
+            <button class="copy guide-copy" type="button" data-guide-copy="linux-gpu-command">کپی فرمان</button>
+          </div>
+          <details class="guide-more">
+            <summary>اگر کارت NVIDIA داری</summary>
+            <div class="guide-command-row">
+              <code class="guide-command" id="linux-vram-command" dir="ltr">nvidia-smi --query-gpu=name,memory.total --format=csv,noheader</code>
+              <button class="copy guide-copy" type="button" data-guide-copy="linux-vram-command">کپی فرمان</button>
+            </div>
+            <p class="hint">عدد حافظه برحسب <bdi dir="ltr">MiB</bdi> است. <a href="https://docs.nvidia.com/deploy/nvidia-smi/">راهنمای NVIDIA ↗</a></p>
+          </details>
+        </div>
+        <label class="guide-chip">نوع گرافیک
+          <select name="guideGpu">
+            <option value="">نوع گرافیک را انتخاب کن</option>
+            <option value="nvidia">کارت مجزای NVIDIA</option>
+            <option value="amd">کارت مجزای AMD</option>
+            <option value="intel">کارت مجزای Intel Arc</option>
+            <option value="shared">گرافیک مجتمع با حافظهٔ اشتراکی</option>
+            <option value="cpu">کارت مجزا ندارم یا مطمئن نیستم · بررسی پردازنده</option>
+          </select>
+        </label>
+        <div id="guide-vram-field" class="guide-value" hidden>
+          <label>ظرفیت حافظهٔ اختصاصی کارت
+            <input name="guideVram" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="۸" maxlength="12">
+          </label>
+          <label>واحد
+            <select name="vramUnit" dir="ltr"><option value="gib">GiB</option><option value="mib">MiB</option></select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <p id="guide-error" class="error" role="alert" hidden></p>
+    <footer class="guide-footer">
+      <button id="guide-back" class="guide-back" type="button" hidden>→ قبلی</button>
+      <button id="guide-next" type="submit">ادامه <span aria-hidden="true">←</span></button>
+    </footer>
+  </form>
+</dialog>
