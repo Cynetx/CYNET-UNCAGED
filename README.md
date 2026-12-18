@@ -187,6 +187,19 @@
 
 <p align="center"><img src="assets/divider.svg" width="100%" height="8" alt=""></p>
 
+<p align="center"><strong>ما را در شبکه‌های اجتماعی دنبال کن</strong></p>
+
+<p align="center">
+  <a href="https://cynetx.ir"><img alt="وب‌سایت ساینت" height="22" src="https://img.shields.io/badge/%F0%9F%8C%90%20%D9%88%D8%A8%E2%80%8C%D8%B3%D8%A7%DB%8C%D8%AA-cynetx.ir-7C3AED?style=flat-square&amp;labelColor=1E293B&amp;logo=googlechrome&amp;logoColor=white"></a>
+  <a href="https://www.youtube.com/@cynetxir"><img alt="کانال یوتیوب ساینت" height="22" src="https://img.shields.io/badge/YouTube-%DA%A9%D8%A7%D9%86%D8%A7%D9%84%20%D8%B3%D8%A7%DB%8C%D9%86%D8%AA-CC0000?style=flat-square&amp;labelColor=1E293B&amp;logo=youtube&amp;logoColor=white"></a>
+  <a href="https://t.me/cynetx"><img alt="کانال تلگرام ساینت" height="22" src="https://img.shields.io/badge/Telegram-t.me%2Fcynetx-26A5E4?style=flat-square&amp;labelColor=1E293B&amp;logo=telegram&amp;logoColor=white"></a>
+  <a href="https://t.me/ognorah"><img alt="پشتیبانی تلگرام" height="22" src="https://img.shields.io/badge/%D9%BE%D8%B4%D8%AA%DB%8C%D8%A8%D8%A7%D9%86%DB%8C-t.me%2Fognorah-0E7A9E?style=flat-square&amp;labelColor=1E293B&amp;logo=telegram&amp;logoColor=white"></a>
+  <a href="https://forum.cynetx.ir"><img alt="انجمن ساینت" height="22" src="https://img.shields.io/badge/%F0%9F%92%AC%20%D8%A7%D9%86%D8%AC%D9%85%D9%86-forum.cynetx.ir-1D4ED8?style=flat-square&amp;labelColor=1E293B"></a>
+  <a href="https://github.com/Cynetx"><img alt="گیت‌هاب ساینت" height="22" src="https://img.shields.io/badge/GitHub-%40Cynetx-24292F?style=flat-square&amp;labelColor=1E293B&amp;logo=github&amp;logoColor=white"></a>
+</p>
+
+<p align="center"><img src="assets/divider.svg" width="100%" height="8" alt=""></p>
+
 <p align="center"><img src="assets/icon.png" height="88" alt="CYNET-UNCAGED"></p>
 
 <p align="center">

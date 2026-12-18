@@ -168,6 +168,10 @@ button:hover,.download:hover { filter: brightness(.96); }
 .method { margin-block: 1.45rem 1.1rem; }
 .method p { max-width: 65em; margin-block-start: .42rem; color: var(--soft); font-size: .85rem; }
 .footer { flex-wrap: wrap; padding-block: .85rem 1.35rem; border-block-start: 1px solid var(--line); color: var(--soft); font-size: .79rem; }
+.socials { display: flex; align-items: center; gap: .85rem; }
+.socials a { display: inline-flex; color: var(--soft); }
+.socials a:hover { color: var(--primary); }
+.socials svg { inline-size: 1.05rem; block-size: 1.05rem; }
 .sr-only { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 @media (max-width: 810px) {
