@@ -1,21 +1,47 @@
 <div dir="rtl" align="right">
 
-<h2 dir="ltr" align="right">CYNET-UNCAGED</h2>
+<p align="center">
+  <img src="assets/banner.png" width="100%" alt="CYNET-UNCAGED — مدل‌های زبانی محلی و بدون سانسور">
+</p>
 
-<p><strong>روی همین سیستم اجراش کن.</strong><br>مدل محلی <span dir="ltr">GGUF</span> را پیدا کن و تنظیمات آمادهٔ <span dir="ltr">LM Studio</span> را بگیر.</p>
+<p align="center">
+  <strong>مدل زبانی محلی، بدون سانسور، روی سیستم خودت.</strong><br>
+  <sub>مدل <span dir="ltr">GGUF</span> مناسب سیستمت را پیدا کن، دانلود کن و با تنظیمات آماده در <span dir="ltr">LM Studio</span> اجرا کن.</sub>
+</p>
 
-<p dir="rtl">
+<p align="center">
   <a href="https://cynetx.github.io/CYNET-UNCAGED/"><img alt="انتخاب مدل" height="30" src="assets/badges/model-picker.svg"></a>
   <a href="#دانلود-مدل‌ها"><img alt="دانلود مدل‌ها" height="30" src="assets/badges/downloads.svg"></a>
   <a href="docs/run.md#lm-studio"><img alt="راهنمای نصب" height="30" src="assets/badges/setup.svg"></a>
   <a href="docs/index.html"><img alt="نسخهٔ آفلاین" height="30" src="assets/badges/offline.svg"></a>
 </p>
 
-<p dir="rtl">
+<p align="center">
   <a href="https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml"><img alt="وضعیت بررسی کاتالوگ" height="20" src="https://img.shields.io/github/actions/workflow/status/Cynetx/CYNET-UNCAGED/catalog.yml?branch=main&amp;label=catalog&amp;style=flat-square&amp;labelColor=1E293B"></a>
   <a href="#دانلود-مدل‌ها"><img alt="فرمت GGUF، کوانت Q4_K_M" height="20" src="https://img.shields.io/badge/GGUF-Q4__K__M-1D4ED8?style=flat-square&amp;labelColor=1E293B"></a>
   <a href="LICENSE"><img alt="مجوز MIT" height="20" src="https://img.shields.io/badge/License-MIT-C2410C?style=flat-square&amp;labelColor=1E293B"></a>
 </p>
+
+<p align="center"><img src="assets/divider.svg" width="100%" height="8" alt=""></p>
+
+<p><strong>روی همین سیستم اجراش کن.</strong> این مخزن فقط یک فهرست لینک نیست؛ هر مدل از قبل بر اساس رم و حافظهٔ گرافیکت دسته‌بندی شده، حجم واقعی و هش فایل ثبت شده و هر شب هم به‌صورت خودکار بررسی می‌شود تا لینک خراب یا حجم اشتباه سر راهت نباشد.</p>
+
+<table dir="rtl" width="100%">
+<tr>
+<td width="50%" align="right" valign="top">🔓 <strong>بدون سانسور</strong><br><sub>کوانت <span dir="ltr">Q4_K_M</span> از نسخه‌های <span dir="ltr">Uncensored / Heretic / Abliterated</span></sub></td>
+<td width="50%" align="right" valign="top">💻 <strong>صددرصد محلی و محرمانه</strong><br><sub>همه‌چیز روی سیستم خودت اجرا می‌شود؛ هیچ داده‌ای جایی نمی‌رود</sub></td>
+</tr>
+<tr>
+<td align="right" valign="top">🎛️ <strong>انتخابگر هوشمند</strong><br><sub>بر اساس رم و <span dir="ltr">VRAM</span> سیستمت مناسب‌ترین مدل را پیشنهاد می‌دهد</sub></td>
+<td align="right" valign="top">🩺 <strong>بررسی خودکار روزانه</strong><br><sub>لینک، حجم و هش فایل‌ها با <span dir="ltr">CI</span> سنجیده می‌شود</sub></td>
+</tr>
+<tr>
+<td align="right" valign="top">🧰 <strong>راهنمای اجرای فارسی</strong><br><sub>تنظیمات آمادهٔ <span dir="ltr">LM Studio / Ollama / llama.cpp</span></sub></td>
+<td align="right" valign="top">🌐 <strong>انتخاب‌گر آفلاین</strong><br><sub>یک فایل <span dir="ltr">HTML</span>؛ حتی بدون اینترنت کار می‌کند</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="assets/divider.svg" width="100%" height="8" alt=""></p>
 
 ### انتخاب سریع
 
@@ -143,12 +169,29 @@
 </details>
 <!-- catalog:end -->
 
+<p align="center"><img src="assets/divider.svg" width="100%" height="8" alt=""></p>
+
 ### مدل رو گرفتی؟
 
-[وارد کردن فایل در LM Studio](docs/run.md#lm-studio) · [اجرا با Ollama](docs/run.md#ollama) · [اجرا با llama.cpp](docs/run.md#llamacpp)
+<p align="center">
+<table dir="rtl" width="100%">
+<tr>
+<td align="center" width="33%">🖥️ <a href="docs/run.md#lm-studio"><b dir="ltr">LM Studio</b></a><br><sub>وارد کردن فایل مدل و تنظیمات آماده</sub></td>
+<td align="center" width="33%">🦙 <a href="docs/run.md#ollama"><b dir="ltr">Ollama</b></a><br><sub>اجرا با مدل</sub></td>
+<td align="center" width="33%">⚙️ <a href="docs/run.md#llamacpp"><b dir="ltr">llama.cpp</b></a><br><sub>اجرا با خط فرمان</sub></td>
+</tr>
+</table>
+</p>
 
-[انتخاب‌گر آفلاین](docs/index.html) را با <span dir="ltr">Download raw file</span> ذخیره کن و در مرورگر باز کن.
+<p align="center">🌐 <a href="docs/index.html">انتخاب‌گر آفلاین</a> را با <span dir="ltr">Download raw file</span> ذخیره کن و در مرورگر باز کن.</p>
 
-<sub><a href="catalog.json">کاتالوگ و هش فایل‌ها</a> · <a href="docs/verification.md">منابع و روش آزمون</a> · <a href="https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml">بررسی خودکار داده‌ها</a></sub>
+<p align="center"><img src="assets/divider.svg" width="100%" height="8" alt=""></p>
+
+<p align="center"><img src="assets/icon.png" height="88" alt="CYNET-UNCAGED"></p>
+
+<p align="center">
+  <sub><a href="catalog.json">کاتالوگ و هش فایل‌ها</a> · <a href="docs/verification.md">منابع و روش آزمون</a> · <a href="https://github.com/Cynetx/CYNET-UNCAGED/actions/workflows/catalog.yml">بررسی خودکار داده‌ها</a></sub><br>
+  <sub>مجوز <a href="LICENSE"><span dir="ltr">MIT</span></a> — مسئولیت استفاده از مدل‌ها در چارچوب قوانین محلی با کاربر است.</sub>
+</p>
 
 </div>
